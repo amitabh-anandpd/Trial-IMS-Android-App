@@ -1,3 +1,17 @@
 <resources>
     <string name="app_name">Trial IMS</string>
+    <string name="ims_logo">IMS logo</string>
+    <string name="home_title">Welcome back</string>
+    <string name="home_subtitle">Your IIIT-H academic snapshot in one place. Fast, focused, and ready for daily use.</string>
+    <string name="quick_actions">QUICK ACTIONS</string>
+    <string name="action_attendance">Attendance</string>
+    <string name="action_grades">Grades</string>
+    <string name="action_timetable">Timetable</string>
+    <string name="status_title">Today at a glance</string>
+    <string name="status_body">No critical alerts. Sync your classes, deadlines, notices, and reminders right here.</string>
+    <string name="next_event_chip">Next: Add live IMS data feed</string>
+    <string name="customization_title">Expandable Home Section</string>
+    <string name="customization_body">This panel is intentionally open-ended so you can plug in new widgets, cards, and modules later.</string>
+    <string name="loading_title">Preparing your workspace...</string>
+    <string name="loading_subtitle">Fetching data and setting things up</string>
 </resources>
