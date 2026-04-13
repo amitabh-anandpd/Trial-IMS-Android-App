@@ -17,7 +17,7 @@ android {
         versionCode 1
         versionName "1.0"
 
-        buildConfigField "String","APP_IDENTIFIER", "2025121008.2024111019"
+        buildConfigField "String","APP_IDENTIFIER", "\"2025121008.2024111019\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
