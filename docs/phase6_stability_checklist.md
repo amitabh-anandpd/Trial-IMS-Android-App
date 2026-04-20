@@ -25,19 +25,20 @@
 ### Exams
 - [x] `GET /api/exams/exams/`
 - [x] `GET /api/exams/grades/`
-- [ ] `POST /api/exams/exams/` wired to admin create-exam UI flow
+- [x] `POST /api/exams/exams/` wired to admin create-exam UI flow
 - [ ] Exam submission flow for students (attempt/start/submit) exists end-to-end
 
 ### Attendance
 - [x] `GET /api/attendance/attendance-records/`
-- [ ] `POST /api/attendance/attendance-records/` wired to admin attendance creation UI flow
-- [ ] Daily/monthly/subject-wise report filters in UI
+- [x] `POST /api/attendance/attendance-records/` wired to admin attendance creation UI flow
+- [x] Daily/monthly/subject-wise report filters in UI
 
 ### Reports
 - [x] `GET /api/reports/requested-reports/`
 - [x] `POST /api/reports/requested-reports/`
-- [ ] Advanced report center (quick/auto/scheduled exports, chart views)
+- [x] Advanced report center core UI (quick/automated/on-demand request mode + analytics summary bars)
+- [ ] Scheduled exports and full charting module
 
 ## Release Gate Summary
-- Current state is stable for browse/read/report-request flows.
-- Current state is not yet complete for exam creation, exam-taking, attendance-instance creation, and advanced report analytics.
+- Current state is stable for browse/read/report-request flows plus attendance/report filtering and attendance creation.
+- Current state is not yet complete for full student exam-attempt flow and scheduled export/full chart modules.

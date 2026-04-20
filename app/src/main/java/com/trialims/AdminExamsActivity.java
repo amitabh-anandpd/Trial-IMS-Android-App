@@ -11,6 +11,9 @@ import android.widget.Toast;
 
 import com.trialims.models.ExamItem;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -19,12 +22,16 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
 public class AdminExamsActivity extends BaseActivity {
+
+    private static final Set<String> ALLOWED_EXAM_TYPES = Set.of("marks", "grade", "custom");
+    private static final Set<String> ALLOWED_EVALUATION_METHODS = Set.of("gpa", "cce", "cwa", "standard");
 
     private TextView tvAdminExamTag1;
     private TextView tvAdminExamTitle1;
@@ -111,25 +118,41 @@ public class AdminExamsActivity extends BaseActivity {
             return;
         }
 
-        long courseId;
-        try {
-            courseId = Long.parseLong(courseRaw);
-        } catch (NumberFormatException ex) {
-            Toast.makeText(this, "Course id must be numeric", Toast.LENGTH_SHORT).show();
-            return;
-        }
+        btnCreateExam.setEnabled(false);
+        tvExamCreateStatus.setText("Resolving course...");
 
+        resolveCourseId(courseRaw, new CourseIdResolver() {
+            @Override
+            public void onResolved(long courseId) {
+                submitExamCreateRequest(title, courseId);
+            }
+
+            @Override
+            public void onError(String message) {
+                btnCreateExam.setEnabled(true);
+                tvExamCreateStatus.setText(message);
+            }
+        });
+    }
+
+    private void submitExamCreateRequest(String title, long courseId) {
         Map<String, Object> payload = new HashMap<>();
         payload.put("title", title);
         payload.put("course", courseId);
 
-        String examType = safe(etExamType.getText() == null ? null : etExamType.getText().toString(), "marks").toLowerCase(Locale.getDefault());
-        String evalMethod = safe(etExamEvaluationMethod.getText() == null ? null : etExamEvaluationMethod.getText().toString(), "standard").toLowerCase(Locale.getDefault());
+        String examType = normalizeExamType(safe(etExamType.getText() == null ? null : etExamType.getText().toString(), ""));
+        String evalMethod = normalizeEvaluationMethod(safe(etExamEvaluationMethod.getText() == null ? null : etExamEvaluationMethod.getText().toString(), ""));
         payload.put("exam_type", examType);
         payload.put("evaluation_method", evalMethod);
         payload.put("is_published", cbExamPublished.isChecked());
 
-        String scheduledOn = safe(etExamScheduledOn.getText() == null ? null : etExamScheduledOn.getText().toString(), "");
+        String scheduledOnRaw = safe(etExamScheduledOn.getText() == null ? null : etExamScheduledOn.getText().toString(), "");
+        String scheduledOn = normalizeScheduledOn(scheduledOnRaw);
+        if (!scheduledOnRaw.isEmpty() && scheduledOn.isEmpty()) {
+            btnCreateExam.setEnabled(true);
+            Toast.makeText(this, "Scheduled date must be YYYY-MM-DD or ISO datetime", Toast.LENGTH_SHORT).show();
+            return;
+        }
         if (!scheduledOn.isEmpty()) {
             payload.put("scheduled_on", scheduledOn);
         }
@@ -150,7 +173,6 @@ public class AdminExamsActivity extends BaseActivity {
             }
         }
 
-        btnCreateExam.setEnabled(false);
         tvExamCreateStatus.setText("Creating exam...");
 
         ((App) getApplication()).getApiService().createExam(payload).enqueue(new Callback<okhttp3.ResponseBody>() {
@@ -158,7 +180,13 @@ public class AdminExamsActivity extends BaseActivity {
             public void onResponse(Call<okhttp3.ResponseBody> call, Response<okhttp3.ResponseBody> response) {
                 btnCreateExam.setEnabled(true);
                 if (!response.isSuccessful()) {
-                    tvExamCreateStatus.setText("Create failed (HTTP " + response.code() + ")");
+                    if (response.code() == 401) {
+                        tvExamCreateStatus.setText("Session expired. Please login again.");
+                    } else if (response.code() == 403) {
+                        tvExamCreateStatus.setText("Create forbidden (HTTP 403). CSRF/permission issue.");
+                    } else {
+                        tvExamCreateStatus.setText("Create failed (HTTP " + response.code() + ")");
+                    }
                     return;
                 }
 
@@ -176,6 +204,62 @@ public class AdminExamsActivity extends BaseActivity {
                 tvExamCreateStatus.setText("Network error while creating exam");
             }
         });
+    }
+
+    private void resolveCourseId(String rawInput, CourseIdResolver resolver) {
+        String input = safe(rawInput, "");
+        if (input.isEmpty()) {
+            resolver.onError("Course id/code is required");
+            return;
+        }
+
+        try {
+            long numeric = Long.parseLong(input);
+            resolver.onResolved(numeric);
+            return;
+        } catch (NumberFormatException ignored) {
+            // Not numeric; attempt lookup by course code.
+        }
+
+        ((App) getApplication()).getApiService().listCourses().enqueue(new Callback<okhttp3.ResponseBody>() {
+            @Override
+            public void onResponse(Call<okhttp3.ResponseBody> call, Response<okhttp3.ResponseBody> response) {
+                if (!response.isSuccessful() || response.body() == null) {
+                    resolver.onError("Unable to validate course id/code (HTTP " + response.code() + ")");
+                    return;
+                }
+
+                try {
+                    String payload = response.body().string();
+                    JSONArray items = new JSONArray(payload);
+                    for (int i = 0; i < items.length(); i++) {
+                        JSONObject item = items.optJSONObject(i);
+                        if (item == null) {
+                            continue;
+                        }
+                        long id = item.optLong("id", -1L);
+                        String code = safe(item.optString("code", ""), "");
+                        if (id > 0 && input.equalsIgnoreCase(code)) {
+                            resolver.onResolved(id);
+                            return;
+                        }
+                    }
+                    resolver.onError("Course code not found: " + input);
+                } catch (Exception ex) {
+                    resolver.onError("Unable to parse course list");
+                }
+            }
+
+            @Override
+            public void onFailure(Call<okhttp3.ResponseBody> call, Throwable t) {
+                resolver.onError("Network error while validating course");
+            }
+        });
+    }
+
+    private interface CourseIdResolver {
+        void onResolved(long courseId);
+        void onError(String message);
     }
 
     private void syncExamsFromServer() {
@@ -239,5 +323,29 @@ public class AdminExamsActivity extends BaseActivity {
             return fallback;
         }
         return value.trim();
+    }
+
+    private String normalizeExamType(String raw) {
+        String value = safe(raw, "marks").toLowerCase(Locale.getDefault());
+        return ALLOWED_EXAM_TYPES.contains(value) ? value : "marks";
+    }
+
+    private String normalizeEvaluationMethod(String raw) {
+        String value = safe(raw, "standard").toLowerCase(Locale.getDefault());
+        return ALLOWED_EVALUATION_METHODS.contains(value) ? value : "standard";
+    }
+
+    private String normalizeScheduledOn(String raw) {
+        String value = safe(raw, "");
+        if (value.isEmpty()) {
+            return "";
+        }
+        if (value.matches("^\\d{4}-\\d{2}-\\d{2}$")) {
+            return value + "T00:00:00Z";
+        }
+        if (value.matches("^\\d{4}-\\d{2}-\\d{2}T.+$")) {
+            return value;
+        }
+        return "";
     }
 }

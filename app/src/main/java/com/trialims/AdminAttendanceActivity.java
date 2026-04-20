@@ -17,6 +17,9 @@ import com.trialims.api.ApiClient;
 import com.trialims.models.AttendanceRecord;
 import com.trialims.models.User;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -135,8 +138,10 @@ public class AdminAttendanceActivity extends BaseActivity {
             @Override
             public void onResponse(Call<List<AttendanceRecord>> call, Response<List<AttendanceRecord>> response) {
                 if (!response.isSuccessful() || response.body() == null) {
-                    if (response.code() == 401 || response.code() == 403) {
+                    if (response.code() == 401) {
                         handleAuthExpired("Attendance");
+                    } else if (response.code() == 403) {
+                        tvSubmitStatus.setText("Attendance access forbidden (HTTP 403). Check permissions/CSRF.");
                     }
                     return;
                 }
@@ -176,9 +181,11 @@ public class AdminAttendanceActivity extends BaseActivity {
             @Override
             public void onResponse(Call<List<User>> call, Response<List<User>> response) {
                 if (!response.isSuccessful() || response.body() == null) {
-                    if (response.code() == 401 || response.code() == 403) {
+                    if (response.code() == 401) {
                         handleAuthExpired("Attendance");
                         return;
+                    } else if (response.code() == 403) {
+                        tvSubmitStatus.setText("Student list access forbidden (HTTP 403). Check permissions/CSRF.");
                     }
                     tvStudentsEmpty.setVisibility(View.VISIBLE);
                     return;
@@ -248,67 +255,129 @@ public class AdminAttendanceActivity extends BaseActivity {
             return;
         }
 
-        long courseId;
-        try {
-            courseId = Long.parseLong(courseRaw);
-        } catch (NumberFormatException ex) {
-            tvSubmitStatus.setText("Course ID must be numeric");
-            return;
-        }
+        tvSubmitStatus.setText("Resolving course...");
+        resolveCourseId(courseRaw, new CourseIdResolver() {
+            @Override
+            public void onResolved(long courseId) {
+                tvSubmitStatus.setText("Submitting attendance...");
+                ((App) getApplication()).getApiService().listAttendanceRecords().enqueue(new Callback<List<AttendanceRecord>>() {
+                    @Override
+                    public void onResponse(Call<List<AttendanceRecord>> call, Response<List<AttendanceRecord>> response) {
+                        if (response.code() == 401) {
+                            handleAuthExpired("Attendance submit");
+                            return;
+                        }
 
-        tvSubmitStatus.setText("Submitting attendance...");
+                        Map<Long, AttendanceRecord> existingByStudent = new HashMap<>();
+                        if (response.isSuccessful() && response.body() != null) {
+                            for (AttendanceRecord record : response.body()) {
+                                if (record.getCourse() != courseId) {
+                                    continue;
+                                }
+                                if (!attendanceDate.equals(safe(record.getAttendanceDate(), ""))) {
+                                    continue;
+                                }
+                                if (record.getSubject() != null) {
+                                    continue;
+                                }
+                                existingByStudent.put(record.getStudent(), record);
+                            }
+                        }
+
+                        submitAttendanceRows(courseId, attendanceDate, defaultStatus, remarks, existingByStudent);
+                    }
+
+                    @Override
+                    public void onFailure(Call<List<AttendanceRecord>> call, Throwable t) {
+                        submitAttendanceRows(courseId, attendanceDate, defaultStatus, remarks, new HashMap<>());
+                    }
+                });
+            }
+
+            @Override
+            public void onError(String message) {
+                tvSubmitStatus.setText(message);
+            }
+        });
+    }
+
+    private void submitAttendanceRows(long courseId,
+                                      String attendanceDate,
+                                      String defaultStatus,
+                                      String remarks,
+                                      Map<Long, AttendanceRecord> existingByStudent) {
         final int total = loadedStudents.size();
         final int[] completed = {0};
-        final int[] succeeded = {0};
+        final int[] created = {0};
+        final int[] updated = {0};
 
         for (User student : loadedStudents) {
             String status = pendingStatusByStudent.containsKey(student.getId())
                     ? pendingStatusByStudent.get(student.getId())
                     : defaultStatus;
 
-            Map<String, Object> payload = new HashMap<>();
-            payload.put("student", student.getId());
-            payload.put("course", courseId);
-            payload.put("attendance_date", attendanceDate);
-            payload.put("status", status);
-            payload.put("report_type", "daily");
-            payload.put("remarks", remarks);
+            AttendanceRecord existing = existingByStudent.get(student.getId());
+            Call<okhttp3.ResponseBody> writeCall;
 
-            ((App) getApplication()).getApiService().createAttendanceRecord(payload)
-                    .enqueue(new Callback<okhttp3.ResponseBody>() {
-                        @Override
-                        public void onResponse(Call<okhttp3.ResponseBody> call, Response<okhttp3.ResponseBody> response) {
-                            completed[0]++;
-                            if (response.code() == 401 || response.code() == 403) {
-                                handleAuthExpired("Attendance submit");
-                                return;
-                            }
-                            if (response.isSuccessful()) {
-                                succeeded[0]++;
-                            }
-                            if (completed[0] == total) {
-                                if (succeeded[0] == 0) {
-                                    tvSubmitStatus.setText("No attendance created. Check course id/date and student permissions.");
-                                } else {
-                                    tvSubmitStatus.setText("Submitted " + succeeded[0] + "/" + total + " attendance records");
-                                }
-                                syncAttendanceStats();
-                            }
-                        }
+            if (existing != null) {
+                Map<String, Object> patchPayload = new HashMap<>();
+                patchPayload.put("status", status);
+                patchPayload.put("report_type", "daily");
+                patchPayload.put("remarks", remarks);
+                writeCall = ((App) getApplication()).getApiService()
+                        .patchAttendanceRecord((int) existing.getId(), patchPayload);
+            } else {
+                Map<String, Object> createPayload = new HashMap<>();
+                createPayload.put("student", student.getId());
+                createPayload.put("course", courseId);
+                createPayload.put("attendance_date", attendanceDate);
+                createPayload.put("status", status);
+                createPayload.put("report_type", "daily");
+                createPayload.put("remarks", remarks);
+                writeCall = ((App) getApplication()).getApiService().createAttendanceRecord(createPayload);
+            }
 
-                        @Override
-                        public void onFailure(Call<okhttp3.ResponseBody> call, Throwable t) {
-                            completed[0]++;
-                            if (completed[0] == total) {
-                                if (succeeded[0] == 0) {
-                                    tvSubmitStatus.setText("No attendance created. Network or payload issue.");
-                                } else {
-                                    tvSubmitStatus.setText("Submitted " + succeeded[0] + "/" + total + " attendance records");
-                                }
-                                syncAttendanceStats();
-                            }
+            AttendanceRecord finalExisting = existing;
+            writeCall.enqueue(new Callback<okhttp3.ResponseBody>() {
+                @Override
+                public void onResponse(Call<okhttp3.ResponseBody> call, Response<okhttp3.ResponseBody> response) {
+                    completed[0]++;
+                    if (response.code() == 401) {
+                        handleAuthExpired("Attendance submit");
+                        return;
+                    }
+                    if (response.isSuccessful()) {
+                        if (finalExisting == null) {
+                            created[0]++;
+                        } else {
+                            updated[0]++;
                         }
-                    });
+                    }
+                    if (completed[0] == total) {
+                        int totalSuccess = created[0] + updated[0];
+                        if (totalSuccess == 0) {
+                            tvSubmitStatus.setText("No attendance changes applied. Check course id and date.");
+                        } else {
+                            tvSubmitStatus.setText("Attendance applied: created " + created[0] + ", updated " + updated[0] + " out of " + total);
+                        }
+                        syncAttendanceStats();
+                    }
+                }
+
+                @Override
+                public void onFailure(Call<okhttp3.ResponseBody> call, Throwable t) {
+                    completed[0]++;
+                    if (completed[0] == total) {
+                        int totalSuccess = created[0] + updated[0];
+                        if (totalSuccess == 0) {
+                            tvSubmitStatus.setText("No attendance changes applied. Network or payload issue.");
+                        } else {
+                            tvSubmitStatus.setText("Attendance applied: created " + created[0] + ", updated " + updated[0] + " out of " + total);
+                        }
+                        syncAttendanceStats();
+                    }
+                }
+            });
         }
     }
 
@@ -320,5 +389,61 @@ public class AdminAttendanceActivity extends BaseActivity {
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();
+    }
+
+    private void resolveCourseId(String rawInput, CourseIdResolver resolver) {
+        String input = safe(rawInput, "");
+        if (input.isEmpty()) {
+            resolver.onError("Course ID/code is required");
+            return;
+        }
+
+        try {
+            long numeric = Long.parseLong(input);
+            resolver.onResolved(numeric);
+            return;
+        } catch (NumberFormatException ignored) {
+            // Not numeric; attempt lookup by course code.
+        }
+
+        ((App) getApplication()).getApiService().listCourses().enqueue(new Callback<okhttp3.ResponseBody>() {
+            @Override
+            public void onResponse(Call<okhttp3.ResponseBody> call, Response<okhttp3.ResponseBody> response) {
+                if (!response.isSuccessful() || response.body() == null) {
+                    resolver.onError("Unable to validate course ID/code (HTTP " + response.code() + ")");
+                    return;
+                }
+
+                try {
+                    String payload = response.body().string();
+                    JSONArray items = new JSONArray(payload);
+                    for (int i = 0; i < items.length(); i++) {
+                        JSONObject item = items.optJSONObject(i);
+                        if (item == null) {
+                            continue;
+                        }
+                        long id = item.optLong("id", -1L);
+                        String code = safe(item.optString("code", ""), "");
+                        if (id > 0 && input.equalsIgnoreCase(code)) {
+                            resolver.onResolved(id);
+                            return;
+                        }
+                    }
+                    resolver.onError("Course code not found: " + input);
+                } catch (Exception ex) {
+                    resolver.onError("Unable to parse course list");
+                }
+            }
+
+            @Override
+            public void onFailure(Call<okhttp3.ResponseBody> call, Throwable t) {
+                resolver.onError("Network error while validating course");
+            }
+        });
+    }
+
+    private interface CourseIdResolver {
+        void onResolved(long courseId);
+        void onError(String message);
     }
 }

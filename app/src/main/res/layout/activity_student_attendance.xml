@@ -159,53 +159,85 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="April 2026"
+                    android:text="Attendance Filters"
                     android:textColor="@android:color/white"
-                    android:textSize="40sp"
+                    android:textSize="28sp"
                     android:textStyle="bold" />
 
-                <GridLayout
+                <Spinner
+                    android:id="@+id/spinnerAttendanceReportType"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@android:color/transparent" />
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:columnCount="7"
-                    android:rowCount="5">
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal"
+                    android:weightSum="2">
 
-                    <TextView android:text="1" android:textColor="#53ECCC" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="2" android:textColor="#53ECCC" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="3" android:textColor="#FF9EC0" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="4" android:textColor="#53ECCC" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="5" android:textColor="#53ECCC" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="6" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="7" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <EditText
+                        android:id="@+id/etAttendanceMonth"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@android:color/transparent"
+                        android:hint="Month (YYYY-MM)"
+                        android:textColor="@android:color/white"
+                        android:textColorHint="#B79E7E" />
 
-                    <TextView android:text="8" android:textColor="#53ECCC" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="9" android:textColor="#53ECCC" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="10" android:textColor="#53ECCC" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="11" android:textColor="#F5C76A" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="12" android:textColor="#53ECCC" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="13" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="14" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <EditText
+                        android:id="@+id/etAttendanceSubjectId"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@android:color/transparent"
+                        android:hint="Subject ID"
+                        android:inputType="number"
+                        android:textColor="@android:color/white"
+                        android:textColorHint="#B79E7E" />
+                </LinearLayout>
 
-                    <TextView android:text="15" android:textColor="#53ECCC" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="16" android:textColor="#53ECCC" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="17" android:textColor="#53ECCC" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="18" android:textColor="#F5C76A" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="19" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="20" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="21" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                <Button
+                    android:id="@+id/btnApplyAttendanceFilters"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_button_primary"
+                    android:text="Apply Filters"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:textStyle="bold" />
 
-                    <TextView android:text="22" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="23" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="24" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="25" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="26" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="27" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="28" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                <TextView
+                    android:id="@+id/tvAttendanceFilterStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textColor="#D3B68A"
+                    android:textSize="12sp" />
 
-                    <TextView android:text="29" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                    <TextView android:text="30" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
-                </GridLayout>
+                <ListView
+                    android:id="@+id/listAttendanceRecords"
+                    android:layout_width="match_parent"
+                    android:layout_height="220dp"
+                    android:layout_marginTop="8dp"
+                    android:divider="#24FFFFFF"
+                    android:dividerHeight="1dp"
+                    android:padding="4dp" />
+
+                <TextView
+                    android:id="@+id/tvAttendanceRecordsEmpty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="No attendance records"
+                    android:textColor="#D3B68A"
+                    android:visibility="gone" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

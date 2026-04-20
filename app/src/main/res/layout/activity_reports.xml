@@ -63,6 +63,24 @@
                 android:layout_marginTop="8dp"
                 android:background="@android:color/transparent" />
 
+            <Spinner
+                android:id="@+id/spinnerReportMode"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@android:color/transparent" />
+
+            <EditText
+                android:id="@+id/etReportParameter"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@android:color/transparent"
+                android:hint="Parameter (optional: YYYY-MM or subject id)"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:textColor="@android:color/white"
+                android:textColorHint="#8FB6AB" />
+
             <Button
                 android:id="@+id/btnCreateReport"
                 android:layout_width="match_parent"
@@ -73,6 +91,47 @@
                 android:textAllCaps="false"
                 android:textColor="@android:color/white"
                 android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvReportsSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="#8FB6AB"
+                android:textSize="12sp" />
+
+            <ProgressBar
+                android:id="@+id/progressReportsExam"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:layout_marginTop="8dp"
+                android:max="100"
+                android:progress="0"
+                android:progressBackgroundTint="#24FFFFFF"
+                android:progressTint="#52ECCC" />
+
+            <ProgressBar
+                android:id="@+id/progressReportsAttendance"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:layout_marginTop="6dp"
+                android:max="100"
+                android:progress="0"
+                android:progressBackgroundTint="#24FFFFFF"
+                android:progressTint="#F5C76A" />
+
+            <ProgressBar
+                android:id="@+id/progressReportsAcademic"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:layout_marginTop="6dp"
+                android:max="100"
+                android:progress="0"
+                android:progressBackgroundTint="#24FFFFFF"
+                android:progressTint="#A8A3FF" />
         </LinearLayout>
     </LinearLayout>
 
