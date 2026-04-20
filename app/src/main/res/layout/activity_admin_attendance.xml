@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/adminAttendanceRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_page_admin_attendance"
+    tools:context=".AdminAttendanceActivity">
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/adminBottomNav"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="DAILY TRACKING"
+                android:textColor="#FF8098"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Attendance"
+                android:textColor="@android:color/white"
+                android:textSize="46sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:weightSum="3">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="98dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_glass_card"
+                    android:gravity="center"
+                    android:text="0%"
+                    android:textColor="@android:color/white"
+                    android:textSize="40sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_glass_card"
+                    android:gravity="center"
+                    android:text="Mark All P"
+                    android:textColor="#53ECCC"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_glass_card"
+                    android:gravity="center"
+                    android:text="Clear"
+                    android:textColor="#AF8A99"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:orientation="horizontal"
+                android:weightSum="4">
+
+                <TextView android:layout_width="0dp" android:layout_height="68dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="@drawable/bg_glass_card" android:gravity="center" android:text="5\nTotal" android:textColor="@android:color/white" android:textStyle="bold"/>
+                <TextView android:layout_width="0dp" android:layout_height="68dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:background="@drawable/bg_glass_card" android:gravity="center" android:text="0\nPresent" android:textColor="#53ECCC" android:textStyle="bold"/>
+                <TextView android:layout_width="0dp" android:layout_height="68dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:background="@drawable/bg_glass_card" android:gravity="center" android:text="0\nAbsent" android:textColor="#FF9EC0" android:textStyle="bold"/>
+                <TextView android:layout_width="0dp" android:layout_height="68dp" android:layout_marginStart="6dp" android:layout_weight="1" android:background="@drawable/bg_glass_card" android:gravity="center" android:text="0\nLate" android:textColor="#F5C76A" android:textStyle="bold"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Alex Johnson\n2024001" android:textColor="@android:color/white" android:textSize="16sp" android:textStyle="bold"/>
+                    <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@android:drawable/checkbox_on_background" app:tint="#88FFFFFF"/>
+                    <ImageView android:layout_width="36dp" android:layout_height="36dp" android:layout_marginStart="8dp" android:src="@android:drawable/ic_delete" app:tint="#88FFFFFF"/>
+                    <ImageView android:layout_width="36dp" android:layout_height="36dp" android:layout_marginStart="8dp" android:src="@android:drawable/ic_menu_recent_history" app:tint="#88FFFFFF"/>
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="10dp" android:layout_marginBottom="10dp" android:background="#24FFFFFF"/>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Sarah Williams\n2024002" android:textColor="@android:color/white" android:textSize="16sp" android:textStyle="bold"/>
+                    <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@android:drawable/checkbox_on_background" app:tint="#88FFFFFF"/>
+                    <ImageView android:layout_width="36dp" android:layout_height="36dp" android:layout_marginStart="8dp" android:src="@android:drawable/ic_delete" app:tint="#88FFFFFF"/>
+                    <ImageView android:layout_width="36dp" android:layout_height="36dp" android:layout_marginStart="8dp" android:src="@android:drawable/ic_menu_recent_history" app:tint="#88FFFFFF"/>
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="10dp" android:layout_marginBottom="10dp" android:background="#24FFFFFF"/>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Michael Chen\n2024003" android:textColor="@android:color/white" android:textSize="16sp" android:textStyle="bold"/>
+                    <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@android:drawable/checkbox_on_background" app:tint="#88FFFFFF"/>
+                    <ImageView android:layout_width="36dp" android:layout_height="36dp" android:layout_marginStart="8dp" android:src="@android:drawable/ic_delete" app:tint="#88FFFFFF"/>
+                    <ImageView android:layout_width="36dp" android:layout_height="36dp" android:layout_marginStart="8dp" android:src="@android:drawable/ic_menu_recent_history" app:tint="#88FFFFFF"/>
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="10dp" android:layout_marginBottom="10dp" android:background="#24FFFFFF"/>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Emma Davis\n2024004" android:textColor="@android:color/white" android:textSize="16sp" android:textStyle="bold"/>
+                    <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@android:drawable/checkbox_on_background" app:tint="#88FFFFFF"/>
+                    <ImageView android:layout_width="36dp" android:layout_height="36dp" android:layout_marginStart="8dp" android:src="@android:drawable/ic_delete" app:tint="#88FFFFFF"/>
+                    <ImageView android:layout_width="36dp" android:layout_height="36dp" android:layout_marginStart="8dp" android:src="@android:drawable/ic_menu_recent_history" app:tint="#88FFFFFF"/>
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="10dp" android:layout_marginBottom="10dp" android:background="#24FFFFFF"/>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="James Wilson\n2024005" android:textColor="@android:color/white" android:textSize="16sp" android:textStyle="bold"/>
+                    <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@android:drawable/checkbox_on_background" app:tint="#88FFFFFF"/>
+                    <ImageView android:layout_width="36dp" android:layout_height="36dp" android:layout_marginStart="8dp" android:src="@android:drawable/ic_delete" app:tint="#88FFFFFF"/>
+                    <ImageView android:layout_width="36dp" android:layout_height="36dp" android:layout_marginStart="8dp" android:src="@android:drawable/ic_menu_recent_history" app:tint="#88FFFFFF"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_button_primary"
+                android:gravity="center"
+                android:text="Lock & Submit"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_glass_card"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:weightSum="3">
+
+                <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="Mark" android:textColor="#FF8098" android:textStyle="bold"/>
+                <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="Calendar" android:textColor="#A88591" android:textStyle="bold"/>
+                <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="Reports" android:textColor="#A88591" android:textStyle="bold"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/adminBottomNav"
+        android:layout_width="0dp"
+        android:layout_height="76dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_nav_bar"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/navHome"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@android:drawable/ic_menu_view"
+                app:tint="#7BA498" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Dashboard" android:textColor="#7BA498" android:textSize="12sp" android:textStyle="bold"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/navExams"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@android:drawable/ic_menu_edit"
+                app:tint="#7BA498" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Exams" android:textColor="#7BA498" android:textSize="12sp" android:textStyle="bold"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item_selected"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/navAttendance"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@android:drawable/ic_menu_my_calendar"
+                app:tint="@android:color/white" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Attendance" android:textColor="@android:color/white" android:textSize="12sp" android:textStyle="bold"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@android:drawable/ic_menu_myplaces" app:tint="#7BA498" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Profile" android:textColor="#7BA498" android:textSize="12sp" android:textStyle="bold"/>
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

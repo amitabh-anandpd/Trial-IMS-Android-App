@@ -1,18 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FF8EB9FF</color>
-    <color name="purple_500">#FF3A82F7</color>
-    <color name="purple_700">#FF1857B8</color>
-    <color name="teal_200">#FF63D5D5</color>
-    <color name="teal_700">#FF1E8080</color>
+    <color name="purple_200">#FF9EA8FF</color>
+    <color name="purple_500">#FF6C73F6</color>
+    <color name="purple_700">#FF5358C8</color>
+    <color name="teal_200">#FF38D6C1</color>
+    <color name="teal_700">#FF14A08F</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <color name="surface_main">#FF0A111C</color>
-    <color name="panel_primary">#FF161F2E</color>
-    <color name="panel_stroke">#FF2A3A51</color>
-    <color name="text_primary">#FFEAF0F8</color>
-    <color name="text_secondary">#FF9BAEC5</color>
+    <color name="surface_main">#FF041913</color>
+    <color name="panel_primary">#FF0D332A</color>
+    <color name="panel_stroke">#FF1B5647</color>
 
     <color name="accent_purple">#5B4FE8</color>
     <color name="accent_teal">#00C8A0</color>
@@ -20,31 +18,28 @@
     <color name="accent_amber">#F0A030</color>
     <color name="accent_blue">#2B6AFF</color>
 
-    <!-- Text Colors -->
-    <color name="text_primary">#FFFFFF</color>
-    <color name="text_secondary">#66FFFFFF</color> <!-- 40% opacity -->
-    <color name="text_tertiary">#40FFFFFF</color> <!-- 25% opacity -->
+    <color name="text_primary">#FFF5FBF8</color>
+    <color name="text_secondary">#99D1E3DA</color>
+    <color name="text_tertiary">#66C7D6CE</color>
     <color name="text_teal">#4DECCC</color>
     <color name="text_purple">#A09BFF</color>
     <color name="text_pink">#FF9EC0</color>
     <color name="text_amber">#F5C76A</color>
 
-    <!-- Background Colors -->
-    <color name="bg_page">#020207</color>
-    <color name="bg_dash_top">#0C0A1E</color>
-    <color name="bg_exam_top">#041412</color>
-    <color name="bg_attend_top">#150809</color>
-    <color name="bg_student_home">#04130F</color>
-    <color name="bg_student_results">#0A0815</color>
-    <color name="bg_student_attend">#130E04</color>
+    <color name="bg_page">#030D0B</color>
+    <color name="bg_dash_top">#052018</color>
+    <color name="bg_exam_top">#0A1E1A</color>
+    <color name="bg_attend_top">#11241E</color>
+    <color name="bg_student_home">#07221B</color>
+    <color name="bg_student_results">#09231E</color>
+    <color name="bg_student_attend">#0D2A22</color>
 
-    <!-- Glass Effect Colors -->
-    <color name="glass_default">#12FFFFFF</color> <!-- 7% opacity -->
-    <color name="glass_strong">#1AFFFFFF</color> <!-- 10% opacity -->
-    <color name="glass_dark">#66000000</color> <!-- 40% opacity -->
-    <color name="glass_card">#0DFFFFFF</color> <!-- 5% opacity -->
-    <color name="glass_border">#1CFFFFFF</color> <!-- 11% opacity -->
-    <color name="glass_border_subtle">#0DFFFFFF</color> <!-- 5% opacity -->
+    <color name="glass_default">#1CFFFFFF</color>
+    <color name="glass_strong">#26FFFFFF</color>
+    <color name="glass_dark">#55000000</color>
+    <color name="glass_card">#14FFFFFF</color>
+    <color name="glass_border">#2FFFFFFF</color>
+    <color name="glass_border_subtle">#1AFFFFFF</color>
 
     <!-- Badge Background Colors -->
     <color name="badge_scheduled_bg">#2E5B4FE8</color> <!-- purple 18% -->
@@ -84,6 +79,5 @@
     <color name="attendance_late_bg">#1FF0A030</color>
     <color name="attendance_late_border">#40F0A030</color>
 
-    <!-- Transparent -->
     <color name="transparent">#00000000</color>
 </resources>

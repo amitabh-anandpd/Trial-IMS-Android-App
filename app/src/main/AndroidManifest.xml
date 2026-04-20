@@ -23,7 +23,32 @@
         </activity>
 
         <activity
-            android:name=".HomeActivity"
+            android:name=".StudentHomeActivity"
+            android:theme="@style/Theme.TrialIMS"
+            android:exported="false" />
+
+        <activity
+            android:name=".StudentResultsActivity"
+            android:theme="@style/Theme.TrialIMS"
+            android:exported="false" />
+
+        <activity
+            android:name=".StudentAttendanceActivity"
+            android:theme="@style/Theme.TrialIMS"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdminDashboardActivity"
+            android:theme="@style/Theme.TrialIMS"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdminExamsActivity"
+            android:theme="@style/Theme.TrialIMS"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdminAttendanceActivity"
             android:theme="@style/Theme.TrialIMS"
             android:exported="false" />
 

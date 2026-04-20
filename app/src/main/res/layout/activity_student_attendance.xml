@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/studentAttendanceRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_page_student_attendance"
+    tools:context=".StudentAttendanceActivity">
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/studentBottomNav"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="MONTHLY REPORT"
+                android:textColor="#FFC66B"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="My Attendance"
+                android:textColor="@android:color/white"
+                android:textSize="46sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="94%"
+                    android:textColor="@android:color/white"
+                    android:textSize="54sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Overall attendance"
+                    android:textColor="#B79E7E"
+                    android:textSize="16sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="14dp"
+                    android:background="#24FFFFFF" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="3">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="106"
+                            android:textColor="@android:color/white"
+                            android:textSize="40sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Present"
+                            android:textColor="#B79E7E"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="5"
+                            android:textColor="#FF9EC0"
+                            android:textSize="40sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Absent"
+                            android:textColor="#B79E7E"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="2"
+                            android:textColor="#F5C76A"
+                            android:textSize="40sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Late"
+                            android:textColor="#B79E7E"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="April 2026"
+                    android:textColor="@android:color/white"
+                    android:textSize="40sp"
+                    android:textStyle="bold" />
+
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:columnCount="7"
+                    android:rowCount="5">
+
+                    <TextView android:text="1" android:textColor="#53ECCC" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="2" android:textColor="#53ECCC" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="3" android:textColor="#FF9EC0" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="4" android:textColor="#53ECCC" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="5" android:textColor="#53ECCC" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="6" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="7" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+
+                    <TextView android:text="8" android:textColor="#53ECCC" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="9" android:textColor="#53ECCC" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="10" android:textColor="#53ECCC" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="11" android:textColor="#F5C76A" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="12" android:textColor="#53ECCC" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="13" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="14" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+
+                    <TextView android:text="15" android:textColor="#53ECCC" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="16" android:textColor="#53ECCC" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="17" android:textColor="#53ECCC" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="18" android:textColor="#F5C76A" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="19" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="20" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="21" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+
+                    <TextView android:text="22" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="23" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="24" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="25" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="26" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="27" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="28" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+
+                    <TextView android:text="29" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                    <TextView android:text="30" android:textColor="#B79E7E" android:gravity="center" android:layout_width="0dp" android:layout_height="44dp" android:layout_columnWeight="1" />
+                </GridLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/studentBottomNav"
+        android:layout_width="0dp"
+        android:layout_height="76dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_nav_bar"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/navHome"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@android:drawable/ic_menu_view"
+                app:tint="#A48157" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Home"
+                android:textColor="#A48157"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/navResults"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@android:drawable/ic_menu_edit"
+                app:tint="#A48157" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Results"
+                android:textColor="#A48157"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item_selected"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/navAttendance"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@android:drawable/ic_menu_my_calendar"
+                app:tint="@android:color/white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Attendance"
+                android:textColor="@android:color/white"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@android:drawable/ic_menu_myplaces"
+                app:tint="#A48157" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Profile"
+                android:textColor="#A48157"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
