@@ -36,6 +36,7 @@ public class StudentAttendanceActivity extends BaseActivity {
 
         ImageView navHome = findViewById(R.id.navHome);
         ImageView navResults = findViewById(R.id.navResults);
+        ImageView navAttendance = findViewById(R.id.navAttendance);
         ImageView navProfile = findViewById(R.id.navProfile);
 
         navHome.setOnClickListener(v -> {
@@ -45,6 +46,11 @@ public class StudentAttendanceActivity extends BaseActivity {
 
         navResults.setOnClickListener(v -> {
             startActivity(new Intent(this, StudentResultsActivity.class));
+            finish();
+        });
+
+        navAttendance.setOnClickListener(v -> {
+            startActivity(new Intent(this, StudentAttendanceActivity.class));
             finish();
         });
 

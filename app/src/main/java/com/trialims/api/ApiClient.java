@@ -1,6 +1,7 @@
 package com.trialims.api;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 
 import com.trialims.BuildConfig;
 import com.trialims.SessionManager;
@@ -9,12 +10,16 @@ import org.json.JSONObject;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
 
 import okhttp3.Authenticator;
 import okhttp3.Cookie;
 import okhttp3.CookieJar;
+import okhttp3.HttpUrl;
 import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -22,7 +27,6 @@ import okhttp3.RequestBody;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 import okhttp3.Route;
-import okhttp3.HttpUrl;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
@@ -34,7 +38,7 @@ public final class ApiClient {
     private static ApiService apiService;
     private static SessionManager sessionManager;
     private static String currentBaseUrl;
-    private static final SessionCookieJar sessionCookieJar = new SessionCookieJar();
+    private static SessionCookieJar sessionCookieJar;
 
     private ApiClient() {
     }
@@ -49,6 +53,9 @@ public final class ApiClient {
         }
 
         sessionManager = new SessionManager(context.getApplicationContext());
+        if (sessionCookieJar == null) {
+            sessionCookieJar = new SessionCookieJar(context.getApplicationContext());
+        }
         initInternal(baseUrl);
     }
 
@@ -67,7 +74,7 @@ public final class ApiClient {
         currentBaseUrl = normalizedUrl;
 
         OkHttpClient client = new OkHttpClient.Builder()
-            .cookieJar(sessionCookieJar)
+                .cookieJar(sessionCookieJar == null ? CookieJar.NO_COOKIES : sessionCookieJar)
                 .addInterceptor(chain -> {
                     Request originalRequest = chain.request();
                     if (sessionManager == null || shouldSkipAuthForPath(originalRequest.url().encodedPath())) {
@@ -115,7 +122,9 @@ public final class ApiClient {
     }
 
     public static synchronized void clearCookies() {
-        sessionCookieJar.clear();
+        if (sessionCookieJar != null) {
+            sessionCookieJar.clear();
+        }
     }
 
     private static String normalizeBaseUrl(String baseUrl) {
@@ -265,7 +274,15 @@ public final class ApiClient {
     }
 
     private static class SessionCookieJar implements CookieJar {
+        private static final String PREFS_COOKIES = "ims_cookie_store";
+        private static final String KEY_COOKIES = "cookies";
+
         private final List<Cookie> cookies = new ArrayList<>();
+        private final SharedPreferences prefs;
+
+        SessionCookieJar(Context context) {
+            prefs = context.getSharedPreferences(PREFS_COOKIES, Context.MODE_PRIVATE);
+        }
 
         @Override
         public synchronized void saveFromResponse(HttpUrl url, List<Cookie> newCookies) {
@@ -279,10 +296,13 @@ public final class ApiClient {
                 }
                 cookies.add(newCookie);
             }
+            persistCookies();
         }
 
         @Override
         public synchronized List<Cookie> loadForRequest(HttpUrl url) {
+            restoreCookies(url);
+
             List<Cookie> validCookies = new ArrayList<>();
             long now = System.currentTimeMillis();
             Iterator<Cookie> iterator = cookies.iterator();
@@ -296,17 +316,45 @@ public final class ApiClient {
                     validCookies.add(cookie);
                 }
             }
+            persistCookies();
             return validCookies;
         }
 
         public synchronized void clear() {
             cookies.clear();
+            prefs.edit().remove(KEY_COOKIES).apply();
         }
 
         private boolean sameCookie(Cookie a, Cookie b) {
             return a.name().equals(b.name())
                     && a.domain().equals(b.domain())
                     && a.path().equals(b.path());
+        }
+
+        private void persistCookies() {
+            Set<String> serialized = new HashSet<>();
+            for (Cookie cookie : cookies) {
+                serialized.add(cookie.toString());
+            }
+            prefs.edit().putStringSet(KEY_COOKIES, serialized).apply();
+        }
+
+        private void restoreCookies(HttpUrl url) {
+            if (!cookies.isEmpty()) {
+                return;
+            }
+
+            Set<String> serialized = prefs.getStringSet(KEY_COOKIES, Collections.emptySet());
+            if (serialized == null || serialized.isEmpty()) {
+                return;
+            }
+
+            for (String rawCookie : serialized) {
+                Cookie parsed = Cookie.parse(url, rawCookie);
+                if (parsed != null) {
+                    cookies.add(parsed);
+                }
+            }
         }
     }
 }

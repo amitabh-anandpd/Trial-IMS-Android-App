@@ -60,7 +60,13 @@ public class StudentHomeActivity extends BaseActivity {
 
         ImageView navResults = findViewById(R.id.navResults);
         ImageView navAttendance = findViewById(R.id.navAttendance);
+        ImageView navHome = findViewById(R.id.navHome);
         ImageView navProfile = findViewById(R.id.navProfile);
+
+        navHome.setOnClickListener(v -> {
+            startActivity(new Intent(this, StudentHomeActivity.class));
+            finish();
+        });
 
         navResults.setOnClickListener(v -> {
             startActivity(new Intent(this, StudentResultsActivity.class));

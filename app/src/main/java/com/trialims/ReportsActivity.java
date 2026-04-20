@@ -27,13 +27,22 @@ import retrofit2.Response;
 public class ReportsActivity extends BaseActivity {
 
     private View progressView;
+    private View skeletonView;
     private TextView emptyView;
     private EditText etReportTitle;
     private Spinner spinnerReportKind;
     private Button btnCreateReport;
+    private Button btnRetry;
+    private Button btnPrev;
+    private Button btnNext;
+    private TextView tvPage;
 
     private final List<String> rows = new ArrayList<>();
+    private final List<String> allRows = new ArrayList<>();
     private ArrayAdapter<String> rowsAdapter;
+
+    private static final int PAGE_SIZE = 20;
+    private int currentPage = 1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,10 +51,15 @@ public class ReportsActivity extends BaseActivity {
         enableEdgeToEdge(R.id.reportsRoot);
 
         progressView = findViewById(R.id.reportsProgress);
+        skeletonView = findViewById(R.id.reportsSkeleton);
         emptyView = findViewById(R.id.tvReportsEmpty);
         etReportTitle = findViewById(R.id.etReportTitle);
         spinnerReportKind = findViewById(R.id.spinnerReportKind);
         btnCreateReport = findViewById(R.id.btnCreateReport);
+        btnRetry = findViewById(R.id.btnReportsRetry);
+        btnPrev = findViewById(R.id.btnReportsPrev);
+        btnNext = findViewById(R.id.btnReportsNext);
+        tvPage = findViewById(R.id.tvReportsPage);
         ListView listReports = findViewById(R.id.listReports);
 
         ArrayAdapter<String> kindAdapter = new ArrayAdapter<>(
@@ -69,6 +83,20 @@ public class ReportsActivity extends BaseActivity {
         listReports.setAdapter(rowsAdapter);
 
         btnCreateReport.setOnClickListener(v -> createReportRequest());
+        btnRetry.setOnClickListener(v -> loadReports());
+        btnPrev.setOnClickListener(v -> {
+            if (currentPage > 1) {
+                currentPage--;
+                applyPagination();
+            }
+        });
+        btnNext.setOnClickListener(v -> {
+            int total = totalPages();
+            if (currentPage < total) {
+                currentPage++;
+                applyPagination();
+            }
+        });
 
         loadReports();
     }
@@ -79,17 +107,19 @@ public class ReportsActivity extends BaseActivity {
             @Override
             public void onResponse(Call<List<ReportRequestItem>> call, Response<List<ReportRequestItem>> response) {
                 showLoading(false);
-                rows.clear();
+                allRows.clear();
+                currentPage = 1;
 
                 if (!response.isSuccessful() || response.body() == null) {
                     showEmpty("Unable to load reports (HTTP " + response.code() + ")");
                     rowsAdapter.notifyDataSetChanged();
+                    btnRetry.setVisibility(View.VISIBLE);
                     return;
                 }
 
                 List<ReportRequestItem> data = response.body();
                 for (ReportRequestItem item : data) {
-                    rows.add(String.format(Locale.getDefault(),
+                    allRows.add(String.format(Locale.getDefault(),
                             "#%d  %s\nKind: %s\nCreated: %s",
                             item.getId(),
                             safe(item.getTitle(), "Untitled"),
@@ -98,11 +128,12 @@ public class ReportsActivity extends BaseActivity {
                     ));
                 }
 
-                rowsAdapter.notifyDataSetChanged();
-                if (rows.isEmpty()) {
+                applyPagination();
+                if (allRows.isEmpty()) {
                     showEmpty("No report requests yet");
                 } else {
                     emptyView.setVisibility(View.GONE);
+                    btnRetry.setVisibility(View.GONE);
                 }
             }
 
@@ -111,6 +142,7 @@ public class ReportsActivity extends BaseActivity {
                 showLoading(false);
                 showEmpty("Network error while loading reports");
                 rowsAdapter.notifyDataSetChanged();
+                btnRetry.setVisibility(View.VISIBLE);
             }
         });
     }
@@ -159,6 +191,10 @@ public class ReportsActivity extends BaseActivity {
 
     private void showLoading(boolean loading) {
         progressView.setVisibility(loading ? View.VISIBLE : View.GONE);
+        skeletonView.setVisibility(loading ? View.VISIBLE : View.GONE);
+        if (loading) {
+            btnRetry.setVisibility(View.GONE);
+        }
     }
 
     private void showEmpty(String message) {
@@ -171,5 +207,28 @@ public class ReportsActivity extends BaseActivity {
             return fallback;
         }
         return value.trim();
+    }
+
+    private void applyPagination() {
+        rows.clear();
+
+        int start = Math.max(0, (currentPage - 1) * PAGE_SIZE);
+        int end = Math.min(allRows.size(), start + PAGE_SIZE);
+        if (start < end) {
+            rows.addAll(allRows.subList(start, end));
+        }
+
+        rowsAdapter.notifyDataSetChanged();
+        int total = totalPages();
+        tvPage.setText("Page " + currentPage + "/" + total);
+        btnPrev.setEnabled(currentPage > 1);
+        btnNext.setEnabled(currentPage < total);
+    }
+
+    private int totalPages() {
+        if (allRows.isEmpty()) {
+            return 1;
+        }
+        return (int) Math.ceil(allRows.size() / (double) PAGE_SIZE);
     }
 }

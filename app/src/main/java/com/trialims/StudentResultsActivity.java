@@ -2,6 +2,8 @@ package com.trialims;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -34,6 +36,9 @@ public class StudentResultsActivity extends BaseActivity {
     private TextView tvResultsCard2Percent;
     private ProgressBar progressResultsCard1;
     private ProgressBar progressResultsCard2;
+    private View statusContainer;
+    private TextView tvStatus;
+    private Button btnRetry;
 
     private SessionManager sessionManager;
 
@@ -46,6 +51,7 @@ public class StudentResultsActivity extends BaseActivity {
         sessionManager = ((App) getApplication()).getSessionManager();
 
         ImageView navHome = findViewById(R.id.navHome);
+        ImageView navResults = findViewById(R.id.navResults);
         ImageView navAttendance = findViewById(R.id.navAttendance);
         ImageView navProfile = findViewById(R.id.navProfile);
 
@@ -62,6 +68,9 @@ public class StudentResultsActivity extends BaseActivity {
         tvResultsCard2Percent = findViewById(R.id.tvResultsCard2Percent);
         progressResultsCard1 = findViewById(R.id.progressResultsCard1);
         progressResultsCard2 = findViewById(R.id.progressResultsCard2);
+        statusContainer = findViewById(R.id.resultsStatusContainer);
+        tvStatus = findViewById(R.id.tvResultsStatus);
+        btnRetry = findViewById(R.id.btnResultsRetry);
 
         navHome.setOnClickListener(v -> {
             startActivity(new Intent(this, StudentHomeActivity.class));
@@ -73,14 +82,23 @@ public class StudentResultsActivity extends BaseActivity {
             finish();
         });
 
+        navResults.setOnClickListener(v -> {
+            startActivity(new Intent(this, StudentResultsActivity.class));
+            finish();
+        });
+
         navProfile.setOnClickListener(v -> startActivity(new Intent(this, ProfileActivity.class)));
+        btnRetry.setOnClickListener(v -> syncResultsFromServer());
 
         syncResultsFromServer();
     }
 
     private void syncResultsFromServer() {
+        setStatus("Loading results...", false);
+
         long userId = sessionManager == null ? -1L : sessionManager.getUserId();
         if (userId <= 0) {
+            setStatus("Session missing. Please login again.", true);
             return;
         }
 
@@ -88,6 +106,7 @@ public class StudentResultsActivity extends BaseActivity {
             @Override
             public void onResponse(Call<List<ExamItem>> call, Response<List<ExamItem>> response) {
                 if (!response.isSuccessful() || response.body() == null) {
+                    setStatus("Unable to load exams data.", true);
                     return;
                 }
                 Map<Long, ExamItem> examMap = new HashMap<>();
@@ -99,7 +118,7 @@ public class StudentResultsActivity extends BaseActivity {
 
             @Override
             public void onFailure(Call<List<ExamItem>> call, Throwable t) {
-                loadGradesAndBind(userId, new HashMap<>());
+                setStatus("Network issue while loading exams.", true);
             }
         });
     }
@@ -109,6 +128,7 @@ public class StudentResultsActivity extends BaseActivity {
             @Override
             public void onResponse(Call<List<GradeItem>> call, Response<List<GradeItem>> response) {
                 if (!response.isSuccessful() || response.body() == null) {
+                    setStatus("Unable to load grades data.", true);
                     return;
                 }
 
@@ -120,10 +140,16 @@ public class StudentResultsActivity extends BaseActivity {
                 }
 
                 bindStats(mine, examMap);
+                if (mine.isEmpty()) {
+                    setStatus("No published grades yet.", false);
+                } else {
+                    hideStatus();
+                }
             }
 
             @Override
             public void onFailure(Call<List<GradeItem>> call, Throwable t) {
+                setStatus("Network issue while loading grades.", true);
             }
         });
     }
@@ -224,5 +250,16 @@ public class StudentResultsActivity extends BaseActivity {
 
     private String safe(String value) {
         return value == null ? "" : value.trim();
+    }
+
+    private void setStatus(String message, boolean retryable) {
+        statusContainer.setVisibility(View.VISIBLE);
+        tvStatus.setText(message);
+        btnRetry.setVisibility(retryable ? View.VISIBLE : View.GONE);
+    }
+
+    private void hideStatus() {
+        statusContainer.setVisibility(View.GONE);
+        btnRetry.setVisibility(View.GONE);
     }
 }

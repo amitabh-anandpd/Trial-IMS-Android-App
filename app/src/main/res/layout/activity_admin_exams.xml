@@ -42,44 +42,112 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 android:background="@drawable/bg_glass_card"
-                android:gravity="center"
-                android:orientation="horizontal"
-                android:padding="6dp"
-                android:weightSum="3">
+                android:orientation="vertical"
+                android:padding="12dp">
 
                 <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_nav_item_selected"
-                    android:gravity="center"
-                    android:text="All"
-                    android:textColor="#53ECCC"
-                    android:textSize="14sp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Create Exam"
+                    android:textColor="@android:color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etExamTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@android:color/transparent"
+                    android:hint="Exam title"
+                    android:textColor="@android:color/white"
+                    android:textColorHint="#7BA498" />
+
+                <EditText
+                    android:id="@+id/etExamCourseId"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:background="@android:color/transparent"
+                    android:hint="Course ID (required)"
+                    android:inputType="number"
+                    android:textColor="@android:color/white"
+                    android:textColorHint="#7BA498" />
+
+                <EditText
+                    android:id="@+id/etExamType"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:background="@android:color/transparent"
+                    android:hint="Exam type: marks/grade/custom"
+                    android:textColor="@android:color/white"
+                    android:textColorHint="#7BA498" />
+
+                <EditText
+                    android:id="@+id/etExamEvaluationMethod"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:background="@android:color/transparent"
+                    android:hint="Evaluation: standard/gpa/cce/cwa"
+                    android:textColor="@android:color/white"
+                    android:textColorHint="#7BA498" />
+
+                <EditText
+                    android:id="@+id/etExamScheduledOn"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:background="@android:color/transparent"
+                    android:hint="Scheduled on (ISO, optional)"
+                    android:textColor="@android:color/white"
+                    android:textColorHint="#7BA498" />
+
+                <EditText
+                    android:id="@+id/etExamMaxMarks"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:background="@android:color/transparent"
+                    android:hint="Max marks (optional)"
+                    android:inputType="numberDecimal"
+                    android:textColor="@android:color/white"
+                    android:textColorHint="#7BA498" />
+
+                <EditText
+                    android:id="@+id/etExamPassingMarks"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:background="@android:color/transparent"
+                    android:hint="Passing marks (optional)"
+                    android:inputType="numberDecimal"
+                    android:textColor="@android:color/white"
+                    android:textColorHint="#7BA498" />
+
+                <CheckBox
+                    android:id="@+id/cbExamPublished"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Publish immediately"
+                    android:textColor="@android:color/white" />
+
+                <Button
+                    android:id="@+id/btnCreateExam"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_button_primary"
+                    android:text="Create Exam"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
                     android:textStyle="bold" />
 
                 <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:text="Results"
-                    android:textColor="#7BA498"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:text="Reports"
-                    android:textColor="#7BA498"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:id="@+id/tvExamCreateStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="#9BC0B6"
+                    android:textSize="12sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -90,7 +158,6 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PHYSICS" android:textColor="#9DB0C4" android:textStyle="bold" android:textSize="12sp"/>
                 <TextView android:id="@+id/tvAdminExamTag1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PHYSICS" android:textColor="#9DB0C4" android:textStyle="bold" android:textSize="12sp"/>
                 <TextView android:id="@+id/tvAdminExamTitle1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Quantum Mechanics" android:textColor="@android:color/white" android:textStyle="bold" android:textSize="40sp"/>
                 <TextView android:id="@+id/tvAdminExamMeta1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Apr 25, 2026   •   45 students" android:textColor="#86A29A" android:textSize="14sp"/>

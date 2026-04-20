@@ -2,8 +2,12 @@ package com.trialims;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.trialims.models.ExamItem;
 
@@ -11,8 +15,10 @@ import java.time.OffsetDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -29,6 +35,16 @@ public class AdminExamsActivity extends BaseActivity {
     private TextView tvAdminExamTag3;
     private TextView tvAdminExamTitle3;
     private TextView tvAdminExamMeta3;
+    private EditText etExamTitle;
+    private EditText etExamCourseId;
+    private EditText etExamType;
+    private EditText etExamEvaluationMethod;
+    private EditText etExamScheduledOn;
+    private EditText etExamMaxMarks;
+    private EditText etExamPassingMarks;
+    private CheckBox cbExamPublished;
+    private TextView tvExamCreateStatus;
+    private Button btnCreateExam;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,8 +61,19 @@ public class AdminExamsActivity extends BaseActivity {
         tvAdminExamTag3 = findViewById(R.id.tvAdminExamTag3);
         tvAdminExamTitle3 = findViewById(R.id.tvAdminExamTitle3);
         tvAdminExamMeta3 = findViewById(R.id.tvAdminExamMeta3);
+        etExamTitle = findViewById(R.id.etExamTitle);
+        etExamCourseId = findViewById(R.id.etExamCourseId);
+        etExamType = findViewById(R.id.etExamType);
+        etExamEvaluationMethod = findViewById(R.id.etExamEvaluationMethod);
+        etExamScheduledOn = findViewById(R.id.etExamScheduledOn);
+        etExamMaxMarks = findViewById(R.id.etExamMaxMarks);
+        etExamPassingMarks = findViewById(R.id.etExamPassingMarks);
+        cbExamPublished = findViewById(R.id.cbExamPublished);
+        tvExamCreateStatus = findViewById(R.id.tvExamCreateStatus);
+        btnCreateExam = findViewById(R.id.btnCreateExam);
 
         ImageView navHome = findViewById(R.id.navHome);
+        ImageView navExams = findViewById(R.id.navExams);
         ImageView navAttendance = findViewById(R.id.navAttendance);
         ImageView navProfile = findViewById(R.id.navProfile);
 
@@ -60,9 +87,95 @@ public class AdminExamsActivity extends BaseActivity {
             finish();
         });
 
+        navExams.setOnClickListener(v -> {
+            startActivity(new Intent(this, AdminExamsActivity.class));
+            finish();
+        });
+
         navProfile.setOnClickListener(v -> startActivity(new Intent(this, ProfileActivity.class)));
+        btnCreateExam.setOnClickListener(v -> createExam());
 
         syncExamsFromServer();
+    }
+
+    private void createExam() {
+        String title = safe(etExamTitle.getText() == null ? null : etExamTitle.getText().toString(), "");
+        String courseRaw = safe(etExamCourseId.getText() == null ? null : etExamCourseId.getText().toString(), "");
+
+        if (title.isEmpty()) {
+            Toast.makeText(this, "Enter exam title", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (courseRaw.isEmpty()) {
+            Toast.makeText(this, "Enter course id", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        long courseId;
+        try {
+            courseId = Long.parseLong(courseRaw);
+        } catch (NumberFormatException ex) {
+            Toast.makeText(this, "Course id must be numeric", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("title", title);
+        payload.put("course", courseId);
+
+        String examType = safe(etExamType.getText() == null ? null : etExamType.getText().toString(), "marks").toLowerCase(Locale.getDefault());
+        String evalMethod = safe(etExamEvaluationMethod.getText() == null ? null : etExamEvaluationMethod.getText().toString(), "standard").toLowerCase(Locale.getDefault());
+        payload.put("exam_type", examType);
+        payload.put("evaluation_method", evalMethod);
+        payload.put("is_published", cbExamPublished.isChecked());
+
+        String scheduledOn = safe(etExamScheduledOn.getText() == null ? null : etExamScheduledOn.getText().toString(), "");
+        if (!scheduledOn.isEmpty()) {
+            payload.put("scheduled_on", scheduledOn);
+        }
+
+        String maxMarksRaw = safe(etExamMaxMarks.getText() == null ? null : etExamMaxMarks.getText().toString(), "");
+        if (!maxMarksRaw.isEmpty()) {
+            try {
+                payload.put("max_marks", Double.parseDouble(maxMarksRaw));
+            } catch (NumberFormatException ignored) {
+            }
+        }
+
+        String passingRaw = safe(etExamPassingMarks.getText() == null ? null : etExamPassingMarks.getText().toString(), "");
+        if (!passingRaw.isEmpty()) {
+            try {
+                payload.put("passing_marks", Double.parseDouble(passingRaw));
+            } catch (NumberFormatException ignored) {
+            }
+        }
+
+        btnCreateExam.setEnabled(false);
+        tvExamCreateStatus.setText("Creating exam...");
+
+        ((App) getApplication()).getApiService().createExam(payload).enqueue(new Callback<okhttp3.ResponseBody>() {
+            @Override
+            public void onResponse(Call<okhttp3.ResponseBody> call, Response<okhttp3.ResponseBody> response) {
+                btnCreateExam.setEnabled(true);
+                if (!response.isSuccessful()) {
+                    tvExamCreateStatus.setText("Create failed (HTTP " + response.code() + ")");
+                    return;
+                }
+
+                tvExamCreateStatus.setText("Exam created successfully");
+                etExamTitle.setText("");
+                etExamScheduledOn.setText("");
+                etExamMaxMarks.setText("");
+                etExamPassingMarks.setText("");
+                syncExamsFromServer();
+            }
+
+            @Override
+            public void onFailure(Call<okhttp3.ResponseBody> call, Throwable t) {
+                btnCreateExam.setEnabled(true);
+                tvExamCreateStatus.setText("Network error while creating exam");
+            }
+        });
     }
 
     private void syncExamsFromServer() {

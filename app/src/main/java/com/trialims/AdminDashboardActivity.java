@@ -70,7 +70,13 @@ public class AdminDashboardActivity extends BaseActivity {
 
         ImageView navExams = findViewById(R.id.navExams);
         ImageView navAttendance = findViewById(R.id.navAttendance);
+        ImageView navHome = findViewById(R.id.navHome);
         ImageView navProfile = findViewById(R.id.navProfile);
+
+        navHome.setOnClickListener(v -> {
+            startActivity(new Intent(this, AdminDashboardActivity.class));
+            finish();
+        });
 
         navExams.setOnClickListener(v -> {
             startActivity(new Intent(this, AdminExamsActivity.class));
