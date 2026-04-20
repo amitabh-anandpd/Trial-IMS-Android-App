@@ -171,9 +171,36 @@ public class LoginActivity extends BaseActivity {
 
     private void requestJwtAndFinish(LoginRequest request, long userId, String role, String email, String username,
                                      Button loginButton) {
-        ((App) getApplication()).getApiService().obtainToken(request).enqueue(new Callback<LoginResponse>() {
+        requestJwtAndFinish(request, userId, role, email, username, loginButton, false);
+    }
+
+    private void requestJwtAndFinish(LoginRequest request, long userId, String role, String email, String username,
+                                     Button loginButton, boolean fallbackAttempted) {
+        Call<LoginResponse> tokenCall = fallbackAttempted
+                ? ((App) getApplication()).getApiService().obtainTokenFallback(request)
+                : ((App) getApplication()).getApiService().obtainToken(request);
+
+        tokenCall.enqueue(new Callback<LoginResponse>() {
             @Override
             public void onResponse(Call<LoginResponse> call, Response<LoginResponse> response) {
+                if (!fallbackAttempted && response.code() == 404) {
+                    requestJwtAndFinish(request, userId, role, email, username, loginButton, true);
+                    return;
+                }
+
+                if (fallbackAttempted && response.code() == 404) {
+                    loginButton.setEnabled(true);
+                    loginButton.setAlpha(1f);
+                    // Backend is running session auth without JWT routes.
+                    saveSession(userId, "", "", role, email, username);
+                    Toast.makeText(LoginActivity.this,
+                            "Logged in using session auth",
+                            Toast.LENGTH_SHORT).show();
+                    redirectToDashboard(role);
+                    finish();
+                    return;
+                }
+
                 loginButton.setEnabled(true);
                 loginButton.setAlpha(1f);
 

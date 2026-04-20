@@ -6,6 +6,7 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.trialims.api.ApiClient;
 import com.trialims.models.User;
 
 import retrofit2.Call;
@@ -109,6 +110,7 @@ public class ProfileActivity extends BaseActivity {
         if (sessionManager != null) {
             sessionManager.clearSession();
         }
+        ApiClient.clearCookies();
 
         Intent intent = new Intent(this, LoginActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

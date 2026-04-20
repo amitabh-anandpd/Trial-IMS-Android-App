@@ -8,8 +8,13 @@ import com.trialims.SessionManager;
 import org.json.JSONObject;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
 import okhttp3.Authenticator;
+import okhttp3.Cookie;
+import okhttp3.CookieJar;
 import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -17,6 +22,7 @@ import okhttp3.RequestBody;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 import okhttp3.Route;
+import okhttp3.HttpUrl;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
@@ -28,6 +34,7 @@ public final class ApiClient {
     private static ApiService apiService;
     private static SessionManager sessionManager;
     private static String currentBaseUrl;
+    private static final SessionCookieJar sessionCookieJar = new SessionCookieJar();
 
     private ApiClient() {
     }
@@ -60,6 +67,7 @@ public final class ApiClient {
         currentBaseUrl = normalizedUrl;
 
         OkHttpClient client = new OkHttpClient.Builder()
+            .cookieJar(sessionCookieJar)
                 .addInterceptor(chain -> {
                     Request originalRequest = chain.request();
                     if (sessionManager == null || shouldSkipAuthForPath(originalRequest.url().encodedPath())) {
@@ -106,6 +114,10 @@ public final class ApiClient {
         return retrofit;
     }
 
+    public static synchronized void clearCookies() {
+        sessionCookieJar.clear();
+    }
+
     private static String normalizeBaseUrl(String baseUrl) {
         if (baseUrl == null || baseUrl.trim().isEmpty()) {
             return BuildConfig.API_BASE_URL;
@@ -121,6 +133,7 @@ public final class ApiClient {
         return path.contains("/api/accounts/login/")
                 || path.contains("/api/accounts/signup/")
                 || path.contains("/api/auth/token/")
+            || path.contains("/api/token/")
                 || path.contains(TOKEN_REFRESH_PATH);
     }
 
@@ -143,7 +156,8 @@ public final class ApiClient {
         }
 
         OkHttpClient refreshClient = new OkHttpClient.Builder().build();
-        String refreshUrl = currentBaseUrl + "api/auth/token/refresh/";
+        String primaryRefreshUrl = currentBaseUrl + "api/auth/token/refresh/";
+        String fallbackRefreshUrl = currentBaseUrl + "api/token/refresh/";
 
         try {
             JSONObject bodyJson = new JSONObject();
@@ -154,23 +168,14 @@ public final class ApiClient {
                     MediaType.parse("application/json; charset=utf-8")
             );
 
-            Request request = new Request.Builder()
-                    .url(refreshUrl)
-                    .post(requestBody)
-                    .build();
-
-            Response response = refreshClient.newCall(request).execute();
-            if (!response.isSuccessful()) {
-                closeQuietly(response.body());
+            String payload = executeRefreshRequest(refreshClient, primaryRefreshUrl, requestBody);
+            if (payload == null) {
+                payload = executeRefreshRequest(refreshClient, fallbackRefreshUrl, requestBody);
+            }
+            if (payload == null) {
                 return null;
             }
 
-            ResponseBody body = response.body();
-            if (body == null) {
-                return null;
-            }
-
-            String payload = body.string();
             JSONObject json = new JSONObject(payload);
             String newAccess = json.optString("access", "");
             String newRefresh = json.optString("refresh", refreshToken);
@@ -184,6 +189,27 @@ public final class ApiClient {
         } catch (Exception ignored) {
             return null;
         }
+    }
+
+    private static String executeRefreshRequest(OkHttpClient client, String url, RequestBody requestBody)
+            throws IOException {
+        Request request = new Request.Builder()
+                .url(url)
+                .post(requestBody)
+                .build();
+
+        Response response = client.newCall(request).execute();
+        if (!response.isSuccessful()) {
+            closeQuietly(response.body());
+            return null;
+        }
+
+        ResponseBody body = response.body();
+        if (body == null) {
+            return null;
+        }
+
+        return body.string();
     }
 
     private static void closeQuietly(ResponseBody body) {
@@ -235,6 +261,52 @@ public final class ApiClient {
                         .header("Authorization", "Bearer " + refreshedAccess)
                         .build();
             }
+        }
+    }
+
+    private static class SessionCookieJar implements CookieJar {
+        private final List<Cookie> cookies = new ArrayList<>();
+
+        @Override
+        public synchronized void saveFromResponse(HttpUrl url, List<Cookie> newCookies) {
+            for (Cookie newCookie : newCookies) {
+                Iterator<Cookie> iterator = cookies.iterator();
+                while (iterator.hasNext()) {
+                    Cookie existing = iterator.next();
+                    if (sameCookie(existing, newCookie)) {
+                        iterator.remove();
+                    }
+                }
+                cookies.add(newCookie);
+            }
+        }
+
+        @Override
+        public synchronized List<Cookie> loadForRequest(HttpUrl url) {
+            List<Cookie> validCookies = new ArrayList<>();
+            long now = System.currentTimeMillis();
+            Iterator<Cookie> iterator = cookies.iterator();
+            while (iterator.hasNext()) {
+                Cookie cookie = iterator.next();
+                if (cookie.expiresAt() < now) {
+                    iterator.remove();
+                    continue;
+                }
+                if (cookie.matches(url)) {
+                    validCookies.add(cookie);
+                }
+            }
+            return validCookies;
+        }
+
+        public synchronized void clear() {
+            cookies.clear();
+        }
+
+        private boolean sameCookie(Cookie a, Cookie b) {
+            return a.name().equals(b.name())
+                    && a.domain().equals(b.domain())
+                    && a.path().equals(b.path());
         }
     }
 }

@@ -34,8 +34,14 @@ public interface ApiService {
     @POST("api/auth/token/")
     Call<LoginResponse> obtainToken(@Body LoginRequest request);
 
+    @POST("api/token/")
+    Call<LoginResponse> obtainTokenFallback(@Body LoginRequest request);
+
     @POST("api/auth/token/refresh/")
     Call<ResponseBody> refreshToken(@Body Map<String, String> requestBody);
+
+    @POST("api/token/refresh/")
+    Call<ResponseBody> refreshTokenFallback(@Body Map<String, String> requestBody);
 
     @GET("api/accounts/users/")
     Call<List<User>> listUsers();

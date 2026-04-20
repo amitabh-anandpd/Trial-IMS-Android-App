@@ -15,6 +15,10 @@ public class SessionManager {
     private static final String KEY_EMAIL = "email";
     private static final String KEY_USERNAME = "username";
     private static final String KEY_USER_ID = "user_id";
+    private static final String KEY_AUTH_MODE = "auth_mode";
+
+    private static final String AUTH_MODE_JWT = "jwt";
+    private static final String AUTH_MODE_SESSION = "session";
 
     private final SharedPreferences prefs;
 
@@ -32,6 +36,8 @@ public class SessionManager {
                 .putString(KEY_ROLE, safeValue(role))
                 .putString(KEY_EMAIL, safeValue(email))
                 .putString(KEY_USERNAME, safeValue(username))
+                .putString(KEY_AUTH_MODE,
+                    safeValue(accessToken).isEmpty() ? AUTH_MODE_SESSION : AUTH_MODE_JWT)
                 .apply();
     }
 
@@ -43,8 +49,18 @@ public class SessionManager {
         if (!prefs.getBoolean(KEY_IS_LOGGED_IN, false)) {
             return false;
         }
+
+        if (isSessionAuthMode()) {
+            return true;
+        }
+
         String token = getAccessToken();
         return token != null && !token.trim().isEmpty();
+    }
+
+    public boolean isSessionAuthMode() {
+        String mode = prefs.getString(KEY_AUTH_MODE, AUTH_MODE_JWT);
+        return AUTH_MODE_SESSION.equalsIgnoreCase(mode);
     }
 
     public long getUserId() {
