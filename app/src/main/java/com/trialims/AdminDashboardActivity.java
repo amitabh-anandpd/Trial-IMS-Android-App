@@ -27,6 +27,7 @@ public class AdminDashboardActivity extends BaseActivity {
 
         ImageView navExams = findViewById(R.id.navExams);
         ImageView navAttendance = findViewById(R.id.navAttendance);
+        ImageView navProfile = findViewById(R.id.navProfile);
 
         navExams.setOnClickListener(v -> {
             startActivity(new Intent(this, AdminExamsActivity.class));
@@ -37,6 +38,8 @@ public class AdminDashboardActivity extends BaseActivity {
             startActivity(new Intent(this, AdminAttendanceActivity.class));
             finish();
         });
+
+        navProfile.setOnClickListener(v -> startActivity(new Intent(this, ProfileActivity.class)));
     }
 
     private void setupData() {
