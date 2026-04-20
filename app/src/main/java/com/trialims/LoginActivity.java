@@ -8,6 +8,8 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import org.json.JSONObject;
+
 import com.trialims.api.LoginRequest;
 import com.trialims.api.LoginResponse;
 import com.trialims.models.User;
@@ -64,47 +66,69 @@ public class LoginActivity extends BaseActivity {
 
         loginButton.setOnClickListener(v -> {
             String username = usernameInput.getText() == null ? "" : usernameInput.getText().toString().trim();
-            String password = passwordInput.getText() == null ? "" : passwordInput.getText().toString().trim();
+            String password = passwordInput.getText() == null ? "" : passwordInput.getText().toString();
 
             if (username.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, "Enter email and password", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Enter username and password", Toast.LENGTH_SHORT).show();
                 return;
             }
 
             loginButton.setEnabled(false);
             loginButton.setAlpha(0.7f);
 
-            LoginRequest request = new LoginRequest(username, password);
-            ((App) getApplication()).getApiService().login(request).enqueue(new Callback<LoginResponse>() {
-                @Override
-                public void onResponse(Call<LoginResponse> call, Response<LoginResponse> response) {
-                    if (!response.isSuccessful() || response.body() == null) {
-                        loginButton.setEnabled(true);
-                        loginButton.setAlpha(1f);
-                        Toast.makeText(LoginActivity.this, "Invalid credentials or server error", Toast.LENGTH_SHORT).show();
-                        return;
+            attemptLogin(username, password, username, false, loginButton);
+        });
+    }
+
+    private void attemptLogin(String credential, String password, String originalInput, boolean fallbackAttempted,
+                              Button loginButton) {
+        LoginRequest request = new LoginRequest(credential, password);
+        ((App) getApplication()).getApiService().login(request).enqueue(new Callback<LoginResponse>() {
+            @Override
+            public void onResponse(Call<LoginResponse> call, Response<LoginResponse> response) {
+                if (!response.isSuccessful() || response.body() == null) {
+                    if (response.code() == 401 && !fallbackAttempted) {
+                        String fallbackUsername = deriveUsernameFromEmail(originalInput);
+                        if (!fallbackUsername.isEmpty() && !fallbackUsername.equalsIgnoreCase(credential)) {
+                            attemptLogin(fallbackUsername, password, originalInput, true, loginButton);
+                            return;
+                        }
                     }
 
-                    LoginResponse loginResponse = response.body();
-                    long userId = loginResponse.getUserId();
-                    if (userId <= 0) {
-                        loginButton.setEnabled(true);
-                        loginButton.setAlpha(1f);
-                        Toast.makeText(LoginActivity.this, "Login response missing user id", Toast.LENGTH_SHORT).show();
-                        return;
-                    }
-
-                    String fallbackRole = isAdminSelected ? User.ROLE_ADMIN : User.ROLE_STUDENT;
-                    fetchUserAndCompleteLogin((int) userId, username, password, fallbackRole, loginResponse, loginButton);
-                }
-
-                @Override
-                public void onFailure(Call<LoginResponse> call, Throwable t) {
                     loginButton.setEnabled(true);
                     loginButton.setAlpha(1f);
-                    Toast.makeText(LoginActivity.this, "Network error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+                    String serverMessage = extractServerMessage(response);
+                    if (response.code() == 401) {
+                        Toast.makeText(LoginActivity.this,
+                                "Login failed: " + serverMessage + " Check username/password in server DB.",
+                                Toast.LENGTH_LONG).show();
+                    } else {
+                        Toast.makeText(LoginActivity.this,
+                                "Login failed: " + serverMessage,
+                                Toast.LENGTH_LONG).show();
+                    }
+                    return;
                 }
-            });
+
+                LoginResponse loginResponse = response.body();
+                long userId = loginResponse.getUserId();
+                if (userId <= 0) {
+                    loginButton.setEnabled(true);
+                    loginButton.setAlpha(1f);
+                    Toast.makeText(LoginActivity.this, "Login response missing user id", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                String fallbackRole = isAdminSelected ? User.ROLE_ADMIN : User.ROLE_STUDENT;
+                fetchUserAndCompleteLogin((int) userId, credential, password, fallbackRole, loginResponse, loginButton);
+            }
+
+            @Override
+            public void onFailure(Call<LoginResponse> call, Throwable t) {
+                loginButton.setEnabled(true);
+                loginButton.setAlpha(1f);
+                Toast.makeText(LoginActivity.this, "Network error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+            }
         });
     }
 
@@ -210,5 +234,39 @@ public class LoginActivity extends BaseActivity {
 
     private String safeValue(String value) {
         return value == null ? "" : value;
+    }
+
+    private String deriveUsernameFromEmail(String rawInput) {
+        if (rawInput == null) {
+            return "";
+        }
+        int atIndex = rawInput.indexOf('@');
+        if (atIndex <= 0) {
+            return "";
+        }
+        return rawInput.substring(0, atIndex).trim();
+    }
+
+    private String extractServerMessage(Response<?> response) {
+        if (response == null) {
+            return "Unknown error";
+        }
+
+        try {
+            if (response.errorBody() != null) {
+                String raw = response.errorBody().string();
+                if (raw != null && !raw.trim().isEmpty()) {
+                    JSONObject json = new JSONObject(raw);
+                    if (json.has("detail")) {
+                        return json.optString("detail", "Server rejected request");
+                    }
+                    return raw;
+                }
+            }
+        } catch (Exception ignored) {
+            // Fallback to generic code text if body is not JSON or cannot be parsed.
+        }
+
+        return "HTTP " + response.code();
     }
 }

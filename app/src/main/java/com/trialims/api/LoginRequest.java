@@ -11,9 +11,9 @@ public class LoginRequest {
 
     private String password;
 
-    public LoginRequest(String email, String password) {
-        this.email = email;
-        this.username = email;
+    public LoginRequest(String username, String password) {
+        this.email = username;
+        this.username = username;
         this.password = password;
     }
 
