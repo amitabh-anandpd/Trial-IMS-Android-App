@@ -40,7 +40,11 @@ public class SessionManager {
     }
 
     public boolean isLoggedIn() {
-        return prefs.getBoolean(KEY_IS_LOGGED_IN, false);
+        if (!prefs.getBoolean(KEY_IS_LOGGED_IN, false)) {
+            return false;
+        }
+        String token = getAccessToken();
+        return token != null && !token.trim().isEmpty();
     }
 
     public long getUserId() {

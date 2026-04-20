@@ -177,11 +177,21 @@ public class LoginActivity extends BaseActivity {
                 loginButton.setEnabled(true);
                 loginButton.setAlpha(1f);
 
-                String access = "";
-                String refresh = "";
-                if (response.isSuccessful() && response.body() != null) {
-                    access = safeValue(response.body().getAccess());
-                    refresh = safeValue(response.body().getRefresh());
+                if (!response.isSuccessful() || response.body() == null) {
+                    Toast.makeText(LoginActivity.this,
+                            "Login incomplete: token issue (" + extractServerMessage(response) + ")",
+                            Toast.LENGTH_LONG).show();
+                    return;
+                }
+
+                String access = safeValue(response.body().getAccess());
+                String refresh = safeValue(response.body().getRefresh());
+
+                if (access.isEmpty()) {
+                    Toast.makeText(LoginActivity.this,
+                            "Login incomplete: missing access token. Please contact server admin.",
+                            Toast.LENGTH_LONG).show();
+                    return;
                 }
 
                 saveSession(userId, access, refresh, role, email, username);
@@ -193,10 +203,9 @@ public class LoginActivity extends BaseActivity {
             public void onFailure(Call<LoginResponse> call, Throwable t) {
                 loginButton.setEnabled(true);
                 loginButton.setAlpha(1f);
-
-                saveSession(userId, "", "", role, email, username);
-                redirectToDashboard(role);
-                finish();
+                Toast.makeText(LoginActivity.this,
+                        "Login incomplete: unable to obtain access token",
+                        Toast.LENGTH_LONG).show();
             }
         });
     }
