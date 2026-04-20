@@ -149,7 +149,7 @@
                             android:layout_width="66dp"
                             android:layout_height="66dp">
 
-                            <com.yourpackage.views.ProgressRingView
+                            <com.google.android.material.progressindicator.CircularProgressIndicator
                                 android:id="@+id/progress_ring"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"/>
