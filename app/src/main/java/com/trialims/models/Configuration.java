@@ -4,6 +4,9 @@ import com.google.gson.annotations.SerializedName;
 
 public class Configuration {
 
+    private long id;
+    private long user;
+
     private String country;
     private String currency;
 
@@ -17,6 +20,22 @@ public class Configuration {
 
     @SerializedName("updated_at")
     private String updatedAt;
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public long getUser() {
+        return user;
+    }
+
+    public void setUser(long user) {
+        this.user = user;
+    }
 
     public String getCountry() {
         return country;

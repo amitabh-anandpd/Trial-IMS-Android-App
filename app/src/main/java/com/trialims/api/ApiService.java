@@ -1,5 +1,8 @@
 package com.trialims.api;
 
+import com.trialims.models.Configuration;
+import com.trialims.models.PaginatedResponse;
+import com.trialims.models.SystemConfiguration;
 import com.trialims.models.User;
 
 import java.util.Map;
@@ -31,55 +34,55 @@ public interface ApiService {
     Call<ResponseBody> refreshToken(@Body Map<String, String> requestBody);
 
     @GET("api/accounts/users/")
-    Call<ResponseBody> listUsers();
+    Call<PaginatedResponse<User>> listUsers();
 
     @POST("api/accounts/users/")
-    Call<ResponseBody> createUser(@Body Map<String, Object> payload);
+    Call<User> createUser(@Body Map<String, Object> payload);
 
     @GET("api/accounts/users/{pk}/")
     Call<User> getUserById(@Path("pk") int userId);
 
     @PUT("api/accounts/users/{pk}/")
-    Call<ResponseBody> updateUser(@Path("pk") int userId, @Body Map<String, Object> payload);
+    Call<User> updateUser(@Path("pk") int userId, @Body Map<String, Object> payload);
 
     @PATCH("api/accounts/users/{pk}/")
-    Call<ResponseBody> patchUser(@Path("pk") int userId, @Body Map<String, Object> payload);
+    Call<User> patchUser(@Path("pk") int userId, @Body Map<String, Object> payload);
 
     @DELETE("api/accounts/users/{pk}/")
     Call<ResponseBody> deleteUser(@Path("pk") int userId);
 
     @GET("api/accounts/configurations/")
-    Call<ResponseBody> listConfigurations();
+    Call<PaginatedResponse<Configuration>> listConfigurations();
 
     @POST("api/accounts/configurations/")
-    Call<ResponseBody> createConfiguration(@Body Map<String, Object> payload);
+    Call<Configuration> createConfiguration(@Body Map<String, Object> payload);
 
     @GET("api/accounts/configurations/{pk}/")
-    Call<ResponseBody> getConfigurationById(@Path("pk") int configId);
+    Call<Configuration> getConfigurationById(@Path("pk") int configId);
 
     @PUT("api/accounts/configurations/{pk}/")
-    Call<ResponseBody> updateConfiguration(@Path("pk") int configId, @Body Map<String, Object> payload);
+    Call<Configuration> updateConfiguration(@Path("pk") int configId, @Body Map<String, Object> payload);
 
     @PATCH("api/accounts/configurations/{pk}/")
-    Call<ResponseBody> patchConfiguration(@Path("pk") int configId, @Body Map<String, Object> payload);
+    Call<Configuration> patchConfiguration(@Path("pk") int configId, @Body Map<String, Object> payload);
 
     @DELETE("api/accounts/configurations/{pk}/")
     Call<ResponseBody> deleteConfiguration(@Path("pk") int configId);
 
     @GET("api/accounts/system-configurations/")
-    Call<ResponseBody> listSystemConfigurations();
+    Call<PaginatedResponse<SystemConfiguration>> listSystemConfigurations();
 
     @POST("api/accounts/system-configurations/")
-    Call<ResponseBody> createSystemConfiguration(@Body Map<String, Object> payload);
+    Call<SystemConfiguration> createSystemConfiguration(@Body Map<String, Object> payload);
 
     @GET("api/accounts/system-configurations/{pk}/")
-    Call<ResponseBody> getSystemConfigurationById(@Path("pk") int configId);
+    Call<SystemConfiguration> getSystemConfigurationById(@Path("pk") int configId);
 
     @PUT("api/accounts/system-configurations/{pk}/")
-    Call<ResponseBody> updateSystemConfiguration(@Path("pk") int configId, @Body Map<String, Object> payload);
+    Call<SystemConfiguration> updateSystemConfiguration(@Path("pk") int configId, @Body Map<String, Object> payload);
 
     @PATCH("api/accounts/system-configurations/{pk}/")
-    Call<ResponseBody> patchSystemConfiguration(@Path("pk") int configId, @Body Map<String, Object> payload);
+    Call<SystemConfiguration> patchSystemConfiguration(@Path("pk") int configId, @Body Map<String, Object> payload);
 
     @DELETE("api/accounts/system-configurations/{pk}/")
     Call<ResponseBody> deleteSystemConfiguration(@Path("pk") int configId);

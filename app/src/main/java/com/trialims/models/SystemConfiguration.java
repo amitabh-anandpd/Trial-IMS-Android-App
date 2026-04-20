@@ -4,6 +4,8 @@ import com.google.gson.annotations.SerializedName;
 
 public class SystemConfiguration {
 
+    private long id;
+
     @SerializedName("grading_system")
     private String gradingSystem;
 
@@ -30,6 +32,14 @@ public class SystemConfiguration {
 
     @SerializedName("updated_at")
     private String updatedAt;
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
 
     public String getGradingSystem() {
         return gradingSystem;

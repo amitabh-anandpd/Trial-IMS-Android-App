@@ -18,6 +18,8 @@ public class ProfileActivity extends BaseActivity {
     private TextView tvUsername;
     private TextView tvEmail;
     private TextView tvRole;
+    private Button btnEditProfile;
+    private Button btnManageUsers;
     private SessionManager sessionManager;
 
     @Override
@@ -31,11 +33,15 @@ public class ProfileActivity extends BaseActivity {
         tvUsername = findViewById(R.id.tvProfileUsername);
         tvEmail = findViewById(R.id.tvProfileEmail);
         tvRole = findViewById(R.id.tvProfileRole);
+        btnEditProfile = findViewById(R.id.btnEditProfile);
+        btnManageUsers = findViewById(R.id.btnManageUsers);
         Button btnLogout = findViewById(R.id.btnLogout);
 
         bindFromSession();
         fetchLatestProfile();
 
+        btnEditProfile.setOnClickListener(v -> startActivity(new Intent(this, ProfileEditActivity.class)));
+        btnManageUsers.setOnClickListener(v -> startActivity(new Intent(this, AdminUsersActivity.class)));
         btnLogout.setOnClickListener(v -> logout());
     }
 
@@ -48,6 +54,7 @@ public class ProfileActivity extends BaseActivity {
         tvUsername.setText("Username: " + safeValue(savedUsername));
         tvEmail.setText("Email: " + safeValue(savedEmail));
         tvRole.setText("Role: " + prettyRole(savedRole));
+        btnManageUsers.setVisibility(User.ROLE_ADMIN.equalsIgnoreCase(savedRole) ? Button.VISIBLE : Button.GONE);
     }
 
     private void fetchLatestProfile() {
@@ -76,6 +83,7 @@ public class ProfileActivity extends BaseActivity {
                 tvUsername.setText("Username: " + (username.isEmpty() ? "-" : username));
                 tvEmail.setText("Email: " + (email.isEmpty() ? "-" : email));
                 tvRole.setText("Role: " + prettyRole(role));
+                btnManageUsers.setVisibility(User.ROLE_ADMIN.equalsIgnoreCase(role) ? Button.VISIBLE : Button.GONE);
 
                 sessionManager.saveSession(
                     user.getId() > 0 ? user.getId() : userId,
