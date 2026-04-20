@@ -18,6 +18,7 @@ android {
         versionName "1.0"
 
         buildConfigField "String","APP_IDENTIFIER", "\"2025121008.2024111019\""
+        buildConfigField "String","API_BASE_URL", "\"https://devbansal.pythonanywhere.com/\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -41,5 +42,7 @@ dependencies {
     testImplementation libs.junit
     androidTestImplementation libs.ext.junit
     androidTestImplementation libs.espresso.core
-    implementation libs.google.material
+    implementation libs.retrofit
+    implementation libs.converter.gson
+    implementation libs.logging.interceptor
 }
