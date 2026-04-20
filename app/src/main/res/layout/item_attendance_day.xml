@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:layout_marginStart="4dp"
+    android:layout_marginEnd="4dp">
+
+    <!-- Icon Box -->
+    <FrameLayout
+        android:id="@+id/frame_day_status"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:background="@drawable/bg_attendance_present"
+        android:layout_marginBottom="8dp">
+
+        <ImageView
+            android:id="@+id/iv_day_icon"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_check"
+            app:tint="@color/text_teal"/>
+
+    </FrameLayout>
+
+    <!-- Day Label -->
+    <TextView
+        android:id="@+id/tv_day_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="M"
+        android:textSize="@dimen/text_label_eyebrow"
+        android:textColor="@color/text_secondary"
+        android:fontFamily="sans-serif"/>
+
+</LinearLayout>

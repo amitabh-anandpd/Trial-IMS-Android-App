@@ -14,4 +14,110 @@
     <string name="customization_body">This panel is intentionally open-ended so you can plug in new widgets, cards, and modules later.</string>
     <string name="loading_title">Preparing your workspace...</string>
     <string name="loading_subtitle">Fetching data and setting things up</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_results">Results</string>
+    <string name="nav_exams">Exams</string>
+    <string name="nav_attendance">Attendance</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_dashboard">Dashboard</string>
+
+    <!-- Student Home -->
+    <string name="student_portal">Student Portal</string>
+    <string name="good_morning">Good Morning, %s</string>
+    <string name="gpa_label">GPA</string>
+    <string name="upcoming_label">Upcoming</string>
+    <string name="overall_label">Overall</string>
+    <string name="attendance_title">Attendance</string>
+    <string name="this_week">This week</string>
+    <string name="next_exam">Next Exam</string>
+    <string name="recent_updates">Recent Updates</string>
+
+    <!-- Student Results -->
+    <string name="academic_performance">Academic Performance</string>
+    <string name="my_results">My Results</string>
+    <string name="cumulative_gpa">Cumulative GPA</string>
+    <string name="from_last_semester">+%s from last semester</string>
+    <string name="courses_label">Courses</string>
+    <string name="credits_label">Credits</string>
+    <string name="top_grade_label">Top Grade</string>
+    <string name="subject_performance">Subject Performance</string>
+    <string name="scheduled_exams">Scheduled Exams</string>
+    <string name="score_label">Score</string>
+
+    <!-- Student Attendance -->
+    <string name="monthly_report">Monthly Report</string>
+    <string name="my_attendance">My Attendance</string>
+    <string name="overall_attendance">Overall attendance</string>
+    <string name="present_label">Present</string>
+    <string name="absent_label">Absent</string>
+    <string name="late_label">Late</string>
+    <string name="subject_wise_breakdown">Subject-wise Breakdown</string>
+    <string name="classes_format">%d / %d classes</string>
+
+    <!-- Admin Dashboard -->
+    <string name="institute_management">Institute Management</string>
+    <string name="good_morning_admin">Good Morning, Admin</string>
+    <string name="total_students">Total Students</string>
+    <string name="active_exams">Active Exams</string>
+    <string name="avg_attendance">Avg Attendance</string>
+    <string name="avg_gpa">Avg GPA</string>
+    <string name="weekly_attendance">Weekly Attendance</string>
+    <string name="upcoming_examinations">Upcoming Examinations</string>
+    <string name="view_all">View All</string>
+    <string name="students_count">%d students</string>
+    <string name="search_hint">Search students, exams, reports…</string>
+
+    <!-- Admin Examinations -->
+    <string name="assessment_management">Assessment Management</string>
+    <string name="examinations">Examinations</string>
+    <string name="tab_all">All</string>
+    <string name="tab_results">Results</string>
+    <string name="tab_reports">Reports</string>
+    <string name="avg_score">Avg Score</string>
+    <string name="passed_label">Passed</string>
+    <string name="failed_label">Failed</string>
+    <string name="generate_report">Generate Report</string>
+    <string name="report_type">Report Type</string>
+    <string name="time_period">Time Period</string>
+    <string name="recent_reports">Recent Reports</string>
+    <string name="create_new_exam">Create New Exam</string>
+    <string name="exam_title">Exam Title</string>
+    <string name="subject">Subject</string>
+    <string name="create_exam">Create Exam</string>
+
+    <!-- Admin Attendance -->
+    <string name="daily_tracking">Daily Tracking</string>
+    <string name="mark_all_present">Mark All P</string>
+    <string name="clear">Clear</string>
+    <string name="total_label">Total</string>
+    <string name="marked_progress">%d of %d marked</string>
+    <string name="complete_percentage">%d%% complete</string>
+    <string name="lock_submit">Lock &amp; Submit</string>
+    <string name="summary">Summary</string>
+    <string name="average_attendance">Average attendance</string>
+    <string name="days_below_90">Days below 90%%</string>
+
+    <!-- Badge Status -->
+    <string name="status_scheduled">Scheduled</string>
+    <string name="status_published">Published</string>
+    <string name="status_draft">Draft</string>
+    <string name="status_graded">Graded</string>
+
+    <!-- Days -->
+    <string name="monday_short">M</string>
+    <string name="tuesday_short">T</string>
+    <string name="wednesday_short">W</string>
+    <string name="thursday_short">T</string>
+    <string name="friday_short">F</string>
+    <string name="saturday_short">S</string>
+    <string name="sunday_short">S</string>
+
+    <!-- Months -->
+    <string name="april_2026">April 2026</string>
+
+    <!-- Common -->
+    <string name="date_format">%s, %s</string>
+    <string name="time_ago_hours">%dh ago</string>
+    <string name="time_ago_days">%dd ago</string>
 </resources>

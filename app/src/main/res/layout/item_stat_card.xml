@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="@dimen/radius_card"
+    app:cardElevation="@dimen/elevation_card"
+    android:background="@drawable/bg_stat_purple">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/card_padding"
+        android:gravity="start">
+
+        <!-- Icon Box -->
+        <FrameLayout
+            android:layout_width="@dimen/icon_box_size"
+            android:layout_height="@dimen/icon_box_size"
+            android:background="@drawable/bg_icon_box_purple"
+            android:layout_marginEnd="12dp">
+
+            <ImageView
+                android:id="@+id/iv_stat_icon"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_book_open"
+                app:tint="@color/text_purple"/>
+
+        </FrameLayout>
+
+        <!-- Text Content -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_stat_number"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="4.2"
+                android:textAppearance="@style/TextAppearance.Mono.Stat"
+                android:layout_marginBottom="2dp"/>
+
+            <TextView
+                android:id="@+id/tv_stat_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/gpa_label"
+                android:textAppearance="@style/TextAppearance.Body.Secondary"/>
+
+            <TextView
+                android:id="@+id/tv_stat_delta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="+0.3"
+                android:textSize="@dimen/text_mono_small"
+                android:textColor="@color/text_teal"
+                android:fontFamily="monospace"
+                android:visibility="gone"
+                android:layout_marginTop="4dp"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

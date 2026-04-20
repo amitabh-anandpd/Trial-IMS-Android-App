@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp"
+    android:gravity="start">
+
+    <!-- Color Dot -->
+    <View
+        android:id="@+id/view_notif_dot"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:background="@drawable/bg_dot_teal"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="12dp"/>
+
+    <!-- Content -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_notif_message"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Math Quiz results published"
+            android:textAppearance="@style/TextAppearance.Body.Primary"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView
+            android:id="@+id/tv_notif_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="2h ago"
+            android:textSize="@dimen/text_label_eyebrow"
+            android:textColor="@color/text_tertiary"/>
+
+    </LinearLayout>
+
+</LinearLayout>

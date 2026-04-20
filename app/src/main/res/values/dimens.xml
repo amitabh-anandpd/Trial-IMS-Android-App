@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Screen Padding -->
+    <dimen name="screen_padding_horizontal">18dp</dimen>
+    <dimen name="screen_padding_top">46dp</dimen>
+    <dimen name="screen_padding_bottom">90dp</dimen>
+
+    <!-- Card Padding -->
+    <dimen name="card_padding">15dp</dimen>
+    <dimen name="card_padding_large">18dp</dimen>
+
+    <!-- Gaps & Spacing -->
+    <dimen name="gap_small">9dp</dimen>
+    <dimen name="gap_medium">12dp</dimen>
+    <dimen name="gap_large">16dp</dimen>
+    <dimen name="section_gap">16dp</dimen>
+
+    <!-- Border Radius -->
+    <dimen name="radius_card">20dp</dimen>
+    <dimen name="radius_card_small">14dp</dimen>
+    <dimen name="radius_card_medium">16dp</dimen>
+    <dimen name="radius_badge">20dp</dimen>
+    <dimen name="radius_avatar">12dp</dimen>
+    <dimen name="radius_button">14dp</dimen>
+    <dimen name="radius_button_small">10dp</dimen>
+    <dimen name="radius_fab">16dp</dimen>
+    <dimen name="radius_input">12dp</dimen>
+
+    <!-- Text Sizes (sp) -->
+    <dimen name="text_display_hero">26sp</dimen>
+    <dimen name="text_display_section">20sp</dimen>
+    <dimen name="text_heading_screen">18sp</dimen>
+    <dimen name="text_heading_card">14sp</dimen>
+    <dimen name="text_body_primary">13sp</dimen>
+    <dimen name="text_body_secondary">11sp</dimen>
+    <dimen name="text_label_eyebrow">10sp</dimen>
+    <dimen name="text_label_badge">10sp</dimen>
+    <dimen name="text_mono_stat">22sp</dimen>
+    <dimen name="text_mono_small">10sp</dimen>
+    <dimen name="text_mono_label">9sp</dimen>
+
+    <!-- Component Sizes -->
+    <dimen name="avatar_size">38dp</dimen>
+    <dimen name="icon_box_size">32dp</dimen>
+    <dimen name="icon_box_large">40dp</dimen>
+    <dimen name="badge_height">22dp</dimen>
+    <dimen name="badge_padding_horizontal">9dp</dimen>
+    <dimen name="badge_padding_vertical">3dp</dimen>
+    <dimen name="progress_ring_size">82dp</dimen>
+    <dimen name="progress_ring_small">66dp</dimen>
+    <dimen name="progress_stroke_width">7dp</dimen>
+    <dimen name="progress_stroke_small">6dp</dimen>
+    <dimen name="fab_size">52dp</dimen>
+    <dimen name="bottom_nav_height">74dp</dimen>
+    <dimen name="search_bar_height">44dp</dimen>
+    <dimen name="button_height">44dp</dimen>
+    <dimen name="button_height_large">48dp</dimen>
+    <dimen name="tab_height">36dp</dimen>
+    <dimen name="mark_button_size">36dp</dimen>
+
+    <!-- Elevation -->
+    <dimen name="elevation_card">4dp</dimen>
+    <dimen name="elevation_fab">8dp</dimen>
+
+    <!-- Border Width -->
+    <dimen name="border_width">1dp</dimen>
+    <dimen name="border_width_thick">2dp</dimen>
+
+    <!-- Progress Bar Height -->
+    <dimen name="progress_bar_height">8dp</dimen>
+    <dimen name="progress_bar_height_small">2dp</dimen>
+
+    <!-- Calendar Day Size -->
+    <dimen name="calendar_day_size">40dp</dimen>
+</resources>
