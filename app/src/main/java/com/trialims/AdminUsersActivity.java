@@ -8,7 +8,6 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.trialims.models.PaginatedResponse;
 import com.trialims.models.User;
 
 import java.util.ArrayList;
@@ -46,9 +45,9 @@ public class AdminUsersActivity extends BaseActivity {
 
     private void loadUsers() {
         showLoading(true);
-        ((App) getApplication()).getApiService().listUsers().enqueue(new Callback<PaginatedResponse<User>>() {
+        ((App) getApplication()).getApiService().listUsers().enqueue(new Callback<List<User>>() {
             @Override
-            public void onResponse(Call<PaginatedResponse<User>> call, Response<PaginatedResponse<User>> response) {
+            public void onResponse(Call<List<User>> call, Response<List<User>> response) {
                 showLoading(false);
 
                 if (!response.isSuccessful() || response.body() == null) {
@@ -56,7 +55,7 @@ public class AdminUsersActivity extends BaseActivity {
                     return;
                 }
 
-                List<User> users = response.body().getResults();
+                List<User> users = response.body();
                 rows.clear();
 
                 for (User user : users) {
@@ -77,7 +76,7 @@ public class AdminUsersActivity extends BaseActivity {
             }
 
             @Override
-            public void onFailure(Call<PaginatedResponse<User>> call, Throwable t) {
+            public void onFailure(Call<List<User>> call, Throwable t) {
                 showLoading(false);
                 showEmpty("Network error while loading users");
                 Toast.makeText(AdminUsersActivity.this, "Error: " + t.getMessage(), Toast.LENGTH_SHORT).show();

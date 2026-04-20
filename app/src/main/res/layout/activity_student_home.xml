@@ -66,6 +66,7 @@
                     android:padding="12dp">
 
                     <TextView
+                        android:id="@+id/tvHomeGpa"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="4.2"
@@ -92,6 +93,7 @@
                     android:padding="12dp">
 
                     <TextView
+                        android:id="@+id/tvHomeUpcomingCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="3"
@@ -118,6 +120,7 @@
                     android:padding="12dp">
 
                     <TextView
+                        android:id="@+id/tvHomeOverallAttendance"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="94%"
@@ -244,6 +247,7 @@
                     android:padding="16dp">
 
                     <TextView
+                        android:id="@+id/tvNextExamTag"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="PHYSICS"
@@ -252,6 +256,7 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvNextExamTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
@@ -261,6 +266,7 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvNextExamDate"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"

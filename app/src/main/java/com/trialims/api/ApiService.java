@@ -1,10 +1,13 @@
 package com.trialims.api;
 
+import com.trialims.models.AttendanceRecord;
 import com.trialims.models.Configuration;
-import com.trialims.models.PaginatedResponse;
+import com.trialims.models.ExamItem;
+import com.trialims.models.GradeItem;
 import com.trialims.models.SystemConfiguration;
 import com.trialims.models.User;
 
+import java.util.List;
 import java.util.Map;
 
 import okhttp3.ResponseBody;
@@ -34,7 +37,7 @@ public interface ApiService {
     Call<ResponseBody> refreshToken(@Body Map<String, String> requestBody);
 
     @GET("api/accounts/users/")
-    Call<PaginatedResponse<User>> listUsers();
+    Call<List<User>> listUsers();
 
     @POST("api/accounts/users/")
     Call<User> createUser(@Body Map<String, Object> payload);
@@ -52,7 +55,7 @@ public interface ApiService {
     Call<ResponseBody> deleteUser(@Path("pk") int userId);
 
     @GET("api/accounts/configurations/")
-    Call<PaginatedResponse<Configuration>> listConfigurations();
+    Call<List<Configuration>> listConfigurations();
 
     @POST("api/accounts/configurations/")
     Call<Configuration> createConfiguration(@Body Map<String, Object> payload);
@@ -70,7 +73,7 @@ public interface ApiService {
     Call<ResponseBody> deleteConfiguration(@Path("pk") int configId);
 
     @GET("api/accounts/system-configurations/")
-    Call<PaginatedResponse<SystemConfiguration>> listSystemConfigurations();
+    Call<List<SystemConfiguration>> listSystemConfigurations();
 
     @POST("api/accounts/system-configurations/")
     Call<SystemConfiguration> createSystemConfiguration(@Body Map<String, Object> payload);
@@ -196,13 +199,13 @@ public interface ApiService {
     Call<ResponseBody> deleteBatchTransfer(@Path("pk") int id);
 
     @GET("api/attendance/attendance-records/")
-    Call<ResponseBody> listAttendanceRecords();
+    Call<List<AttendanceRecord>> listAttendanceRecords();
 
     @POST("api/attendance/attendance-records/")
     Call<ResponseBody> createAttendanceRecord(@Body Map<String, Object> payload);
 
     @GET("api/attendance/attendance-records/{pk}/")
-    Call<ResponseBody> getAttendanceRecordById(@Path("pk") int id);
+    Call<AttendanceRecord> getAttendanceRecordById(@Path("pk") int id);
 
     @PUT("api/attendance/attendance-records/{pk}/")
     Call<ResponseBody> updateAttendanceRecord(@Path("pk") int id, @Body Map<String, Object> payload);
@@ -214,13 +217,13 @@ public interface ApiService {
     Call<ResponseBody> deleteAttendanceRecord(@Path("pk") int id);
 
     @GET("api/exams/exams/")
-    Call<ResponseBody> listExams();
+    Call<List<ExamItem>> listExams();
 
     @POST("api/exams/exams/")
     Call<ResponseBody> createExam(@Body Map<String, Object> payload);
 
     @GET("api/exams/exams/{pk}/")
-    Call<ResponseBody> getExamById(@Path("pk") int id);
+    Call<ExamItem> getExamById(@Path("pk") int id);
 
     @PUT("api/exams/exams/{pk}/")
     Call<ResponseBody> updateExam(@Path("pk") int id, @Body Map<String, Object> payload);
@@ -232,13 +235,13 @@ public interface ApiService {
     Call<ResponseBody> deleteExam(@Path("pk") int id);
 
     @GET("api/exams/grades/")
-    Call<ResponseBody> listGrades();
+    Call<List<GradeItem>> listGrades();
 
     @POST("api/exams/grades/")
     Call<ResponseBody> createGrade(@Body Map<String, Object> payload);
 
     @GET("api/exams/grades/{pk}/")
-    Call<ResponseBody> getGradeById(@Path("pk") int id);
+    Call<GradeItem> getGradeById(@Path("pk") int id);
 
     @PUT("api/exams/grades/{pk}/")
     Call<ResponseBody> updateGrade(@Path("pk") int id, @Body Map<String, Object> payload);

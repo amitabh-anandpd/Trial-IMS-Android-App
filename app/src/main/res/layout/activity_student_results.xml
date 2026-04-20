@@ -57,6 +57,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvResultsGpa"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="4.2"
@@ -65,6 +66,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvResultsDelta"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="+0.3 from last semester"
@@ -92,6 +94,7 @@
                         android:orientation="vertical">
 
                         <TextView
+                            android:id="@+id/tvResultsCourses"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="12"
@@ -114,6 +117,7 @@
                         android:orientation="vertical">
 
                         <TextView
+                            android:id="@+id/tvResultsGradesCount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="148"
@@ -136,6 +140,7 @@
                         android:orientation="vertical">
 
                         <TextView
+                            android:id="@+id/tvResultsTopGrade"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="A+"
@@ -171,6 +176,7 @@
                 android:padding="16dp">
 
                 <TextView
+                    android:id="@+id/tvResultsCard1Title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Physics"
@@ -179,6 +185,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvResultsCard1Subtitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Spring 2026"
@@ -186,6 +193,7 @@
                     android:textSize="14sp" />
 
                 <ProgressBar
+                    android:id="@+id/progressResultsCard1"
                     style="@android:style/Widget.ProgressBar.Horizontal"
                     android:layout_width="match_parent"
                     android:layout_height="6dp"
@@ -196,6 +204,7 @@
                     android:progressBackgroundTint="#24FFFFFF" />
 
                 <TextView
+                    android:id="@+id/tvResultsCard1Percent"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
@@ -215,6 +224,7 @@
                 android:padding="16dp">
 
                 <TextView
+                    android:id="@+id/tvResultsCard2Title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Mathematics"
@@ -223,6 +233,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvResultsCard2Subtitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Spring 2026"
@@ -230,6 +241,7 @@
                     android:textSize="14sp" />
 
                 <ProgressBar
+                    android:id="@+id/progressResultsCard2"
                     style="@android:style/Widget.ProgressBar.Horizontal"
                     android:layout_width="match_parent"
                     android:layout_height="6dp"
@@ -240,6 +252,7 @@
                     android:progressBackgroundTint="#24FFFFFF" />
 
                 <TextView
+                    android:id="@+id/tvResultsCard2Percent"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
