@@ -1,73 +1,25 @@
-# TrialIMS (Android)
+# TrialIMS Assignment Scope
 
-Android client application for the Trial Institute Management System.
+## Dashboard
 
-## Scope Covered
+- Iconic dashboard with an innovative Search bar for instant navigation.
+- User-friendly interface designed for users with basic computer knowledge.
+- Easy to learn with a shallow learning curve; displays latest news on login.
+- Language settings and basic configuration (country, currency, time zone).
+- General settings: grading systems, automatic unique IDs, etc.
+- Manage courses, batches, subjects (including electives), and batch transfers.
+- Customizable admission forms and SMS module integration for group/single alerts.
+- Manage student categories and graduation facilities.
 
-This project is implemented within the assignment scope:
+## Attendance
 
-- Authentication: signup, login, session persistence
-- Role-based access: admin and student flows
-- Student module: home, results, attendance view with filters
-- Admin module: dashboard, users, exam management, attendance management
-- Reports module: request reports and view requested reports
-- API-driven data flow using backend REST endpoints
+- Easy marking of attendance with optional notes/remarks.
+- Multiple report types (daily, monthly, subject-wise).
+- Filterable attendance reports for quick analysis.
 
-## Tech Stack
+## Examinations
 
-- Java (Android)
-- Android SDK 35
-- Retrofit + Gson
-- OkHttp (interceptors, cookie/session handling)
-- Material Components
-
-## Project Structure
-
-- app module: Android application code and resources
-- gradle files: build configuration and dependency versions
-- docs: delivery/stability checklist documentation
-
-## Prerequisites
-
-- Android Studio (latest stable recommended)
-- JDK 11
-- Android SDK Platform 35
-- Internet access to reach backend API
-
-## Configuration
-
-Backend base URL is configured in [app/build.gradle](app/build.gradle):
-
-```gradle
-buildConfigField "String","API_BASE_URL", "\"https://devbansal.pythonanywhere.com/\""
-```
-
-If your backend URL is different, update this field and rebuild.
-
-## Build and Run
-
-From project root:
-
-```powershell
-.\gradlew.bat assembleDebug
-```
-
-Install and run from Android Studio on an emulator or physical device.
-
-## Testing
-
-```powershell
-.\gradlew.bat testDebugUnitTest
-```
-
-## Main Screens
-
-- Authentication: Login, Signup
-- Student: Home, Results, Attendance, Profile
-- Admin: Dashboard, Exams, Attendance, Users, Profile
-- Shared: Reports, Profile Edit
-
-## Notes
-
-- This app requires backend API availability to load and submit data.
-- Internet permission is enabled in [app/src/main/AndroidManifest.xml](app/src/main/AndroidManifest.xml).
+- Create exams based on grades, marks, or custom types; group exams as needed.
+- Extensive Report Center: Generate automated, quick, and on-demand reports.
+- Statistical and graphical views (charts) for better analytical insights.
+- Support for GPA, CCE, and CWA evaluation methods.
