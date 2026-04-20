@@ -20,6 +20,7 @@ public class ProfileActivity extends BaseActivity {
     private TextView tvRole;
     private Button btnEditProfile;
     private Button btnManageUsers;
+    private Button btnReports;
     private SessionManager sessionManager;
 
     @Override
@@ -35,6 +36,7 @@ public class ProfileActivity extends BaseActivity {
         tvRole = findViewById(R.id.tvProfileRole);
         btnEditProfile = findViewById(R.id.btnEditProfile);
         btnManageUsers = findViewById(R.id.btnManageUsers);
+        btnReports = findViewById(R.id.btnReports);
         Button btnLogout = findViewById(R.id.btnLogout);
 
         bindFromSession();
@@ -42,6 +44,7 @@ public class ProfileActivity extends BaseActivity {
 
         btnEditProfile.setOnClickListener(v -> startActivity(new Intent(this, ProfileEditActivity.class)));
         btnManageUsers.setOnClickListener(v -> startActivity(new Intent(this, AdminUsersActivity.class)));
+        btnReports.setOnClickListener(v -> startActivity(new Intent(this, ReportsActivity.class)));
         btnLogout.setOnClickListener(v -> logout());
     }
 

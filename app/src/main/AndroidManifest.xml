@@ -80,6 +80,11 @@
             android:theme="@style/Theme.TrialIMS"
             android:exported="false" />
 
+        <activity
+            android:name=".ReportsActivity"
+            android:theme="@style/Theme.TrialIMS"
+            android:exported="false" />
+
     </application>
 
 </manifest>

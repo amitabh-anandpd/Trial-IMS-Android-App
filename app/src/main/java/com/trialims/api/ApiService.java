@@ -4,6 +4,7 @@ import com.trialims.models.AttendanceRecord;
 import com.trialims.models.Configuration;
 import com.trialims.models.ExamItem;
 import com.trialims.models.GradeItem;
+import com.trialims.models.ReportRequestItem;
 import com.trialims.models.SystemConfiguration;
 import com.trialims.models.User;
 
@@ -271,13 +272,13 @@ public interface ApiService {
     Call<ResponseBody> deleteExamReport(@Path("pk") int id);
 
     @GET("api/reports/requested-reports/")
-    Call<ResponseBody> listRequestedReports();
+    Call<List<ReportRequestItem>> listRequestedReports();
 
     @POST("api/reports/requested-reports/")
-    Call<ResponseBody> createRequestedReport(@Body Map<String, Object> payload);
+    Call<ReportRequestItem> createRequestedReport(@Body Map<String, Object> payload);
 
     @GET("api/reports/requested-reports/{pk}/")
-    Call<ResponseBody> getRequestedReportById(@Path("pk") int id);
+    Call<ReportRequestItem> getRequestedReportById(@Path("pk") int id);
 
     @PUT("api/reports/requested-reports/{pk}/")
     Call<ResponseBody> updateRequestedReport(@Path("pk") int id, @Body Map<String, Object> payload);

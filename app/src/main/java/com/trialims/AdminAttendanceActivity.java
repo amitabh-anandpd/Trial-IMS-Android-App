@@ -2,13 +2,19 @@ package com.trialims;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.ImageView;
+import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.core.content.ContextCompat;
 
 import com.trialims.models.AttendanceRecord;
 import com.trialims.models.User;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import retrofit2.Call;
@@ -26,6 +32,10 @@ public class AdminAttendanceActivity extends BaseActivity {
     private TextView btnAdminMarkAllPresent;
     private TextView btnAdminClearMarks;
     private TextView btnAdminLockSubmit;
+    private TextView tvStudentsEmpty;
+
+    private final List<String> studentRows = new ArrayList<>();
+    private ArrayAdapter<String> studentRowsAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,6 +52,20 @@ public class AdminAttendanceActivity extends BaseActivity {
         btnAdminMarkAllPresent = findViewById(R.id.btnAdminMarkAllPresent);
         btnAdminClearMarks = findViewById(R.id.btnAdminClearMarks);
         btnAdminLockSubmit = findViewById(R.id.btnAdminLockSubmit);
+        tvStudentsEmpty = findViewById(R.id.tvAdminAttendanceStudentsEmpty);
+        ListView studentsList = findViewById(R.id.listAdminAttendanceStudents);
+
+        studentRowsAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, studentRows) {
+            @Override
+            public View getView(int position, View convertView, android.view.ViewGroup parent) {
+                View row = super.getView(position, convertView, parent);
+                TextView text = row.findViewById(android.R.id.text1);
+                text.setTextColor(ContextCompat.getColor(AdminAttendanceActivity.this, android.R.color.white));
+                text.setTextSize(16f);
+                return row;
+            }
+        };
+        studentsList.setAdapter(studentRowsAdapter);
 
         ImageView navHome = findViewById(R.id.navHome);
         ImageView navExams = findViewById(R.id.navExams);
@@ -117,21 +141,36 @@ public class AdminAttendanceActivity extends BaseActivity {
             @Override
             public void onResponse(Call<List<User>> call, Response<List<User>> response) {
                 if (!response.isSuccessful() || response.body() == null) {
+                    tvStudentsEmpty.setVisibility(View.VISIBLE);
                     return;
                 }
 
                 int totalStudents = 0;
+                studentRows.clear();
                 for (User user : response.body()) {
                     if (user.isStudent()) {
                         totalStudents++;
+                        String username = safe(user.getUsername(), "Unknown");
+                        String email = safe(user.getEmail(), "-");
+                        studentRows.add(username + "\n" + email);
                     }
                 }
                 tvAdminAttendanceTotal.setText(totalStudents + "\nTotal");
+                studentRowsAdapter.notifyDataSetChanged();
+                tvStudentsEmpty.setVisibility(studentRows.isEmpty() ? View.VISIBLE : View.GONE);
             }
 
             @Override
             public void onFailure(Call<List<User>> call, Throwable t) {
+                tvStudentsEmpty.setVisibility(View.VISIBLE);
             }
         });
+    }
+
+    private String safe(String value, String fallback) {
+        if (value == null || value.trim().isEmpty()) {
+            return fallback;
+        }
+        return value.trim();
     }
 }
