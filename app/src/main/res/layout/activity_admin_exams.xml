@@ -91,8 +91,9 @@
                 android:padding="16dp">
 
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PHYSICS" android:textColor="#9DB0C4" android:textStyle="bold" android:textSize="12sp"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Quantum Mechanics" android:textColor="@android:color/white" android:textStyle="bold" android:textSize="40sp"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Apr 25, 2026   •   45 students" android:textColor="#86A29A" android:textSize="14sp"/>
+                <TextView android:id="@+id/tvAdminExamTag1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PHYSICS" android:textColor="#9DB0C4" android:textStyle="bold" android:textSize="12sp"/>
+                <TextView android:id="@+id/tvAdminExamTitle1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Quantum Mechanics" android:textColor="@android:color/white" android:textStyle="bold" android:textSize="40sp"/>
+                <TextView android:id="@+id/tvAdminExamMeta1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Apr 25, 2026   •   45 students" android:textColor="#86A29A" android:textSize="14sp"/>
             </LinearLayout>
 
             <LinearLayout
@@ -103,9 +104,9 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MATHEMATICS" android:textColor="#A7B772" android:textStyle="bold" android:textSize="12sp"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Calculus II Final" android:textColor="@android:color/white" android:textStyle="bold" android:textSize="40sp"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Apr 28, 2026   •   52 students" android:textColor="#86A29A" android:textSize="14sp"/>
+                <TextView android:id="@+id/tvAdminExamTag2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MATHEMATICS" android:textColor="#A7B772" android:textStyle="bold" android:textSize="12sp"/>
+                <TextView android:id="@+id/tvAdminExamTitle2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Calculus II Final" android:textColor="@android:color/white" android:textStyle="bold" android:textSize="40sp"/>
+                <TextView android:id="@+id/tvAdminExamMeta2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Apr 28, 2026   •   52 students" android:textColor="#86A29A" android:textSize="14sp"/>
             </LinearLayout>
 
             <LinearLayout
@@ -116,9 +117,9 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CHEMISTRY" android:textColor="#6DBAAA" android:textStyle="bold" android:textSize="12sp"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Organic Chemistry" android:textColor="@android:color/white" android:textStyle="bold" android:textSize="40sp"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="May 2, 2026   •   38 students" android:textColor="#86A29A" android:textSize="14sp"/>
+                <TextView android:id="@+id/tvAdminExamTag3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CHEMISTRY" android:textColor="#6DBAAA" android:textStyle="bold" android:textSize="12sp"/>
+                <TextView android:id="@+id/tvAdminExamTitle3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Organic Chemistry" android:textColor="@android:color/white" android:textStyle="bold" android:textSize="40sp"/>
+                <TextView android:id="@+id/tvAdminExamMeta3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="May 2, 2026   •   38 students" android:textColor="#86A29A" android:textSize="14sp"/>
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

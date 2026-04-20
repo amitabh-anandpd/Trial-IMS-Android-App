@@ -32,6 +32,7 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tvAdminGreeting"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
@@ -77,6 +78,7 @@
                     android:padding="14dp">
 
                     <TextView
+                        android:id="@+id/tvAdminTotalStudents"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="1,247"
@@ -102,6 +104,7 @@
                     android:padding="14dp">
 
                     <TextView
+                        android:id="@+id/tvAdminActiveExams"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="18"
@@ -135,6 +138,7 @@
                     android:padding="14dp">
 
                     <TextView
+                        android:id="@+id/tvAdminAvgAttendance"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="94%"
@@ -160,6 +164,7 @@
                     android:padding="14dp">
 
                     <TextView
+                        android:id="@+id/tvAdminAvgGpa"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="4.1"
@@ -201,6 +206,7 @@
                     android:weightSum="5">
 
                     <ProgressBar
+                        android:id="@+id/progressAdminDay1"
                         style="@android:style/Widget.ProgressBar.Horizontal"
                         android:layout_width="0dp"
                         android:layout_height="8dp"
@@ -212,6 +218,7 @@
                         android:progressTint="#53ECCC" />
 
                     <ProgressBar
+                        android:id="@+id/progressAdminDay2"
                         style="@android:style/Widget.ProgressBar.Horizontal"
                         android:layout_width="0dp"
                         android:layout_height="8dp"
@@ -223,6 +230,7 @@
                         android:progressTint="#53ECCC" />
 
                     <ProgressBar
+                        android:id="@+id/progressAdminDay3"
                         style="@android:style/Widget.ProgressBar.Horizontal"
                         android:layout_width="0dp"
                         android:layout_height="8dp"
@@ -234,6 +242,7 @@
                         android:progressTint="#53ECCC" />
 
                     <ProgressBar
+                        android:id="@+id/progressAdminDay4"
                         style="@android:style/Widget.ProgressBar.Horizontal"
                         android:layout_width="0dp"
                         android:layout_height="8dp"
@@ -245,6 +254,7 @@
                         android:progressTint="#53ECCC" />
 
                     <ProgressBar
+                        android:id="@+id/progressAdminDay5"
                         style="@android:style/Widget.ProgressBar.Horizontal"
                         android:layout_width="0dp"
                         android:layout_height="8dp"

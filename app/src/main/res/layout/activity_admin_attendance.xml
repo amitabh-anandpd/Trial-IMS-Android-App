@@ -49,6 +49,7 @@
                 android:weightSum="3">
 
                 <TextView
+                    android:id="@+id/tvAdminAttendancePercent"
                     android:layout_width="0dp"
                     android:layout_height="98dp"
                     android:layout_weight="1"
@@ -60,6 +61,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/btnAdminMarkAllPresent"
                     android:layout_width="0dp"
                     android:layout_height="44dp"
                     android:layout_marginStart="10dp"
@@ -71,6 +73,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/btnAdminClearMarks"
                     android:layout_width="0dp"
                     android:layout_height="44dp"
                     android:layout_marginStart="10dp"
@@ -89,10 +92,10 @@
                 android:orientation="horizontal"
                 android:weightSum="4">
 
-                <TextView android:layout_width="0dp" android:layout_height="68dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="@drawable/bg_glass_card" android:gravity="center" android:text="5\nTotal" android:textColor="@android:color/white" android:textStyle="bold"/>
-                <TextView android:layout_width="0dp" android:layout_height="68dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:background="@drawable/bg_glass_card" android:gravity="center" android:text="0\nPresent" android:textColor="#53ECCC" android:textStyle="bold"/>
-                <TextView android:layout_width="0dp" android:layout_height="68dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:background="@drawable/bg_glass_card" android:gravity="center" android:text="0\nAbsent" android:textColor="#FF9EC0" android:textStyle="bold"/>
-                <TextView android:layout_width="0dp" android:layout_height="68dp" android:layout_marginStart="6dp" android:layout_weight="1" android:background="@drawable/bg_glass_card" android:gravity="center" android:text="0\nLate" android:textColor="#F5C76A" android:textStyle="bold"/>
+                <TextView android:id="@+id/tvAdminAttendanceTotal" android:layout_width="0dp" android:layout_height="68dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="@drawable/bg_glass_card" android:gravity="center" android:text="5\nTotal" android:textColor="@android:color/white" android:textStyle="bold"/>
+                <TextView android:id="@+id/tvAdminAttendancePresent" android:layout_width="0dp" android:layout_height="68dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:background="@drawable/bg_glass_card" android:gravity="center" android:text="0\nPresent" android:textColor="#53ECCC" android:textStyle="bold"/>
+                <TextView android:id="@+id/tvAdminAttendanceAbsent" android:layout_width="0dp" android:layout_height="68dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:background="@drawable/bg_glass_card" android:gravity="center" android:text="0\nAbsent" android:textColor="#FF9EC0" android:textStyle="bold"/>
+                <TextView android:id="@+id/tvAdminAttendanceLate" android:layout_width="0dp" android:layout_height="68dp" android:layout_marginStart="6dp" android:layout_weight="1" android:background="@drawable/bg_glass_card" android:gravity="center" android:text="0\nLate" android:textColor="#F5C76A" android:textStyle="bold"/>
             </LinearLayout>
 
             <LinearLayout
@@ -148,6 +151,7 @@
             </LinearLayout>
 
             <TextView
+                android:id="@+id/btnAdminLockSubmit"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="14dp"
