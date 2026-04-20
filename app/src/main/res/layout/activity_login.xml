@@ -129,6 +129,17 @@
                 android:text="This login is a placeholder for your server-backed authentication."
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvGoToSignup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="Need an account? Sign up"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
         </LinearLayout>
     </ScrollView>
 

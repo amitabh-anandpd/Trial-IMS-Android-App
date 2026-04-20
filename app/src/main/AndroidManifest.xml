@@ -65,6 +65,11 @@
             android:theme="@style/Theme.TrialIMS"
             android:exported="false" />
 
+        <activity
+            android:name=".SignupActivity"
+            android:theme="@style/Theme.TrialIMS"
+            android:exported="false" />
+
     </application>
 
 </manifest>

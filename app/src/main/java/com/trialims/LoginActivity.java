@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import org.json.JSONObject;
@@ -40,6 +41,13 @@ public class LoginActivity extends BaseActivity {
         Button studentButton = findViewById(R.id.btnStudentMode);
         Button adminButton = findViewById(R.id.btnAdminMode);
         Button loginButton = findViewById(R.id.btnLogin);
+        TextView signupLink = findViewById(R.id.tvGoToSignup);
+
+        String prefillUsername = getIntent().getStringExtra("prefill_username");
+        if (prefillUsername != null && !prefillUsername.trim().isEmpty()) {
+            usernameInput.setText(prefillUsername.trim());
+            passwordInput.requestFocus();
+        }
 
         studentButton.setOnClickListener(v -> {
             isStudentSelected = true;
@@ -69,6 +77,8 @@ public class LoginActivity extends BaseActivity {
 
             attemptLogin(username, password, username, false, loginButton);
         });
+
+        signupLink.setOnClickListener(v -> startActivity(new Intent(this, SignupActivity.class)));
     }
 
     private void attemptLogin(String credential, String password, String originalInput, boolean fallbackAttempted,
