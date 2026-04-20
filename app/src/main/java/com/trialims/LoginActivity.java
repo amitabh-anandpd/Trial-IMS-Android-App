@@ -1,8 +1,6 @@
 package com.trialims;
 
-import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -20,23 +18,16 @@ import retrofit2.Response;
 
 public class LoginActivity extends BaseActivity {
 
-    public static final String PREFS_AUTH = "ims_auth";
-    public static final String KEY_IS_LOGGED_IN = "is_logged_in";
-    public static final String KEY_ACCESS_TOKEN = "access_token";
-    public static final String KEY_REFRESH_TOKEN = "refresh_token";
-    public static final String KEY_ROLE = "role";
-    public static final String KEY_EMAIL = "email";
-    public static final String KEY_USERNAME = "username";
-    public static final String KEY_USER_ID = "user_id";
-
     private boolean isAdminSelected = false;
     private boolean isStudentSelected = true;
+    private SessionManager sessionManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
         enableEdgeToEdge(R.id.loginRoot);
+        sessionManager = ((App) getApplication()).getSessionManager();
 
         if (isLoggedIn()) {
             redirectToDashboard(getSavedRole());
@@ -202,26 +193,18 @@ public class LoginActivity extends BaseActivity {
 
     private void saveSession(long userId, String accessToken, String refreshToken, String role, String email,
                              String username) {
-        SharedPreferences prefs = getSharedPreferences(PREFS_AUTH, Context.MODE_PRIVATE);
-        prefs.edit()
-                .putBoolean(KEY_IS_LOGGED_IN, true)
-                .putLong(KEY_USER_ID, userId)
-                .putString(KEY_ACCESS_TOKEN, safeValue(accessToken))
-                .putString(KEY_REFRESH_TOKEN, safeValue(refreshToken))
-                .putString(KEY_ROLE, safeValue(role))
-                .putString(KEY_EMAIL, safeValue(email))
-                .putString(KEY_USERNAME, safeValue(username))
-                .apply();
+        sessionManager.saveSession(userId, accessToken, refreshToken, role, email, username);
     }
 
     private boolean isLoggedIn() {
-        SharedPreferences prefs = getSharedPreferences(PREFS_AUTH, Context.MODE_PRIVATE);
-        return prefs.getBoolean(KEY_IS_LOGGED_IN, false);
+        return sessionManager != null && sessionManager.isLoggedIn();
     }
 
     private String getSavedRole() {
-        SharedPreferences prefs = getSharedPreferences(PREFS_AUTH, Context.MODE_PRIVATE);
-        return prefs.getString(KEY_ROLE, User.ROLE_STUDENT);
+        if (sessionManager == null) {
+            return User.ROLE_STUDENT;
+        }
+        return sessionManager.getRole();
     }
 
     private void redirectToDashboard(String role) {

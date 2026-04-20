@@ -1,27 +1,87 @@
 package com.trialims.api;
 
-import com.trialims.BuildConfig;
+import android.content.Context;
 
+import com.trialims.BuildConfig;
+import com.trialims.SessionManager;
+
+import org.json.JSONObject;
+
+import java.io.IOException;
+
+import okhttp3.Authenticator;
+import okhttp3.MediaType;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.RequestBody;
+import okhttp3.Response;
+import okhttp3.ResponseBody;
+import okhttp3.Route;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
 public final class ApiClient {
 
+    private static final String TOKEN_REFRESH_PATH = "/api/auth/token/refresh/";
+
     private static Retrofit retrofit;
     private static ApiService apiService;
+    private static SessionManager sessionManager;
+    private static String currentBaseUrl;
 
     private ApiClient() {
     }
 
-    public static synchronized void init() {
-        init(BuildConfig.API_BASE_URL);
+    public static synchronized void init(Context context) {
+        init(context, BuildConfig.API_BASE_URL);
     }
 
+    public static synchronized void init(Context context, String baseUrl) {
+        if (context == null) {
+            throw new IllegalArgumentException("Context cannot be null");
+        }
+
+        sessionManager = new SessionManager(context.getApplicationContext());
+        initInternal(baseUrl);
+    }
+
+    @Deprecated
+    public static synchronized void init() {
+        initInternal(BuildConfig.API_BASE_URL);
+    }
+
+    @Deprecated
     public static synchronized void init(String baseUrl) {
+        initInternal(baseUrl);
+    }
+
+    private static synchronized void initInternal(String baseUrl) {
         String normalizedUrl = normalizeBaseUrl(baseUrl);
+        currentBaseUrl = normalizedUrl;
+
+        OkHttpClient client = new OkHttpClient.Builder()
+                .addInterceptor(chain -> {
+                    Request originalRequest = chain.request();
+                    if (sessionManager == null || shouldSkipAuthForPath(originalRequest.url().encodedPath())) {
+                        return chain.proceed(originalRequest);
+                    }
+
+                    String accessToken = sessionManager.getAccessToken();
+                    if (accessToken == null || accessToken.trim().isEmpty()) {
+                        return chain.proceed(originalRequest);
+                    }
+
+                    Request authenticatedRequest = originalRequest.newBuilder()
+                            .header("Authorization", "Bearer " + accessToken)
+                            .build();
+                    return chain.proceed(authenticatedRequest);
+                })
+                .authenticator(new TokenRefreshAuthenticator())
+                .build();
 
         retrofit = new Retrofit.Builder()
                 .baseUrl(normalizedUrl)
+                .client(client)
                 .addConverterFactory(GsonConverterFactory.create())
                 .build();
 
@@ -29,7 +89,7 @@ public final class ApiClient {
     }
 
     public static synchronized void rebuild(String baseUrl) {
-        init(baseUrl);
+        initInternal(baseUrl);
     }
 
     public static synchronized ApiService getApiService() {
@@ -52,5 +112,129 @@ public final class ApiClient {
         }
         String value = baseUrl.trim();
         return value.endsWith("/") ? value : value + "/";
+    }
+
+    private static boolean shouldSkipAuthForPath(String path) {
+        if (path == null) {
+            return false;
+        }
+        return path.contains("/api/accounts/login/")
+                || path.contains("/api/accounts/signup/")
+                || path.contains("/api/auth/token/")
+                || path.contains(TOKEN_REFRESH_PATH);
+    }
+
+    private static int responseCount(Response response) {
+        int result = 1;
+        while ((response = response.priorResponse()) != null) {
+            result++;
+        }
+        return result;
+    }
+
+    private static synchronized String refreshAccessToken() {
+        if (sessionManager == null) {
+            return null;
+        }
+
+        String refreshToken = sessionManager.getRefreshToken();
+        if (refreshToken == null || refreshToken.trim().isEmpty()) {
+            return null;
+        }
+
+        OkHttpClient refreshClient = new OkHttpClient.Builder().build();
+        String refreshUrl = currentBaseUrl + "api/auth/token/refresh/";
+
+        try {
+            JSONObject bodyJson = new JSONObject();
+            bodyJson.put("refresh", refreshToken);
+
+            RequestBody requestBody = RequestBody.create(
+                    bodyJson.toString(),
+                    MediaType.parse("application/json; charset=utf-8")
+            );
+
+            Request request = new Request.Builder()
+                    .url(refreshUrl)
+                    .post(requestBody)
+                    .build();
+
+            Response response = refreshClient.newCall(request).execute();
+            if (!response.isSuccessful()) {
+                closeQuietly(response.body());
+                return null;
+            }
+
+            ResponseBody body = response.body();
+            if (body == null) {
+                return null;
+            }
+
+            String payload = body.string();
+            JSONObject json = new JSONObject(payload);
+            String newAccess = json.optString("access", "");
+            String newRefresh = json.optString("refresh", refreshToken);
+
+            if (newAccess.trim().isEmpty()) {
+                return null;
+            }
+
+            sessionManager.updateTokens(newAccess, newRefresh);
+            return newAccess;
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+
+    private static void closeQuietly(ResponseBody body) {
+        if (body == null) {
+            return;
+        }
+        try {
+            body.close();
+        } catch (Exception ignored) {
+        }
+    }
+
+    private static class TokenRefreshAuthenticator implements Authenticator {
+        @Override
+        public Request authenticate(Route route, Response response) throws IOException {
+            if (responseCount(response) >= 2) {
+                return null;
+            }
+
+            String path = response.request().url().encodedPath();
+            if (shouldSkipAuthForPath(path)) {
+                return null;
+            }
+
+            if (sessionManager == null) {
+                return null;
+            }
+
+            synchronized (ApiClient.class) {
+                String currentAccess = sessionManager.getAccessToken();
+                String currentHeader = response.request().header("Authorization");
+
+                if (currentAccess != null && !currentAccess.isEmpty()) {
+                    String latestHeader = "Bearer " + currentAccess;
+                    if (!latestHeader.equals(currentHeader)) {
+                        return response.request().newBuilder()
+                                .header("Authorization", latestHeader)
+                                .build();
+                    }
+                }
+
+                String refreshedAccess = refreshAccessToken();
+                if (refreshedAccess == null || refreshedAccess.trim().isEmpty()) {
+                    sessionManager.clearSession();
+                    return null;
+                }
+
+                return response.request().newBuilder()
+                        .header("Authorization", "Bearer " + refreshedAccess)
+                        .build();
+            }
+        }
     }
 }

@@ -1,8 +1,6 @@
 package com.trialims;
 
-import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
@@ -20,12 +18,14 @@ public class ProfileActivity extends BaseActivity {
     private TextView tvUsername;
     private TextView tvEmail;
     private TextView tvRole;
+    private SessionManager sessionManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
         enableEdgeToEdge(R.id.profileRoot);
+        sessionManager = ((App) getApplication()).getSessionManager();
 
         tvName = findViewById(R.id.tvProfileName);
         tvUsername = findViewById(R.id.tvProfileUsername);
@@ -40,10 +40,9 @@ public class ProfileActivity extends BaseActivity {
     }
 
     private void bindFromSession() {
-        SharedPreferences prefs = getSharedPreferences(LoginActivity.PREFS_AUTH, Context.MODE_PRIVATE);
-        String savedUsername = prefs.getString(LoginActivity.KEY_USERNAME, "-");
-        String savedEmail = prefs.getString(LoginActivity.KEY_EMAIL, "-");
-        String savedRole = prefs.getString(LoginActivity.KEY_ROLE, "student");
+        String savedUsername = sessionManager == null ? "-" : sessionManager.getUsername();
+        String savedEmail = sessionManager == null ? "-" : sessionManager.getEmail();
+        String savedRole = sessionManager == null ? User.ROLE_STUDENT : sessionManager.getRole();
 
         tvName.setText(savedUsername == null || savedUsername.trim().isEmpty() ? "User" : savedUsername);
         tvUsername.setText("Username: " + safeValue(savedUsername));
@@ -52,8 +51,11 @@ public class ProfileActivity extends BaseActivity {
     }
 
     private void fetchLatestProfile() {
-        SharedPreferences prefs = getSharedPreferences(LoginActivity.PREFS_AUTH, Context.MODE_PRIVATE);
-        long userId = prefs.getLong(LoginActivity.KEY_USER_ID, -1L);
+        if (sessionManager == null) {
+            return;
+        }
+
+        long userId = sessionManager.getUserId();
         if (userId <= 0) {
             return;
         }
@@ -75,11 +77,14 @@ public class ProfileActivity extends BaseActivity {
                 tvEmail.setText("Email: " + (email.isEmpty() ? "-" : email));
                 tvRole.setText("Role: " + prettyRole(role));
 
-                prefs.edit()
-                        .putString(LoginActivity.KEY_USERNAME, username)
-                        .putString(LoginActivity.KEY_EMAIL, email)
-                        .putString(LoginActivity.KEY_ROLE, role)
-                        .apply();
+                sessionManager.saveSession(
+                    user.getId() > 0 ? user.getId() : userId,
+                    sessionManager.getAccessToken(),
+                    sessionManager.getRefreshToken(),
+                    role,
+                    email,
+                    username
+                );
             }
 
             @Override
@@ -90,8 +95,9 @@ public class ProfileActivity extends BaseActivity {
     }
 
     private void logout() {
-        SharedPreferences prefs = getSharedPreferences(LoginActivity.PREFS_AUTH, Context.MODE_PRIVATE);
-        prefs.edit().clear().apply();
+        if (sessionManager != null) {
+            sessionManager.clearSession();
+        }
 
         Intent intent = new Intent(this, LoginActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
